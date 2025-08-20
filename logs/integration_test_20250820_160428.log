@@ -1,0 +1,117 @@
+2025-08-20 16:04:28,471 - main - INFO - Iniciando teste de integração completo
+2025-08-20 16:04:28,471 - main - INFO - 
+==================== Estrutura de Arquivos ====================
+2025-08-20 16:04:28,471 - test_structure - INFO - === TESTANDO ESTRUTURA DE ARQUIVOS ===
+2025-08-20 16:04:28,471 - test_structure - INFO - ✅ src/__init__.py
+2025-08-20 16:04:28,472 - test_structure - INFO - ✅ src/character/__init__.py
+2025-08-20 16:04:28,472 - test_structure - INFO - ✅ src/character/manager.py
+2025-08-20 16:04:28,472 - test_structure - INFO - ✅ src/character/models.py
+2025-08-20 16:04:28,472 - test_structure - INFO - ✅ src/aurora/__init__.py
+2025-08-20 16:04:28,472 - test_structure - INFO - ✅ src/aurora/integrator.py
+2025-08-20 16:04:28,472 - test_structure - INFO - ✅ src/aurora/models.py
+2025-08-20 16:04:28,472 - test_structure - INFO - ✅ src/ui/__init__.py
+2025-08-20 16:04:28,472 - test_structure - INFO - ✅ src/ui/main_app.py
+2025-08-20 16:04:28,473 - test_structure - INFO - ✅ src/ui/screens.py
+2025-08-20 16:04:28,473 - test_structure - INFO - ✅ src/ui/widgets.py
+2025-08-20 16:04:28,473 - test_structure - INFO - ✅ rpgia.css
+2025-08-20 16:04:28,473 - test_structure - INFO - ✅ run_ui.py
+2025-08-20 16:04:28,473 - test_structure - INFO - ✅ requirements.txt
+2025-08-20 16:04:28,473 - main - INFO - 
+==================== Dependências ====================
+2025-08-20 16:04:28,473 - test_dependencies - INFO - === TESTANDO DEPENDÊNCIAS ===
+2025-08-20 16:04:28,607 - test_dependencies - INFO - ✅ textual
+2025-08-20 16:04:28,608 - test_dependencies - INFO - ✅ rich
+2025-08-20 16:04:28,617 - test_dependencies - INFO - ✅ click
+2025-08-20 16:04:28,633 - test_dependencies - INFO - ✅ loguru
+2025-08-20 16:04:28,635 - test_dependencies - INFO - ✅ tabulate
+2025-08-20 16:04:28,635 - main - INFO - 
+==================== Importações de Módulos ====================
+2025-08-20 16:04:28,635 - test_imports - INFO - === TESTANDO IMPORTAÇÕES DE MÓDULOS ===
+2025-08-20 16:04:28,635 - test_imports - INFO - Testando importação: character
+2025-08-20 16:04:28,638 - test_imports - INFO - ✅ character - OK
+2025-08-20 16:04:28,638 - test_imports - INFO - Testando importação: character.manager
+2025-08-20 16:04:28,638 - test_imports - INFO - ✅ character.manager - OK
+2025-08-20 16:04:28,638 - test_imports - INFO - Testando importação: character.models
+2025-08-20 16:04:28,638 - test_imports - INFO - ✅ character.models - OK
+2025-08-20 16:04:28,639 - test_imports - INFO - Testando importação: aurora
+2025-08-20 16:04:28,646 - test_imports - INFO - ✅ aurora - OK
+2025-08-20 16:04:28,646 - test_imports - INFO - Testando importação: aurora.integrator
+2025-08-20 16:04:28,646 - test_imports - INFO - ✅ aurora.integrator - OK
+2025-08-20 16:04:28,646 - test_imports - INFO - Testando importação: aurora.models
+2025-08-20 16:04:28,646 - test_imports - INFO - ✅ aurora.models - OK
+2025-08-20 16:04:28,646 - test_imports - INFO - Testando importação: ui
+2025-08-20 16:04:28,690 - test_imports - INFO - ✅ ui - OK
+2025-08-20 16:04:28,691 - test_imports - INFO - Testando importação: ui.main_app
+2025-08-20 16:04:28,691 - test_imports - INFO - ✅ ui.main_app - OK
+2025-08-20 16:04:28,691 - test_imports - INFO - Testando importação: ui.screens
+2025-08-20 16:04:28,691 - test_imports - INFO - ✅ ui.screens - OK
+2025-08-20 16:04:28,691 - test_imports - INFO - Testando importação: ui.widgets
+2025-08-20 16:04:28,691 - test_imports - INFO - ✅ ui.widgets - OK
+2025-08-20 16:04:28,691 - main - INFO - 
+==================== Sistema de Personagens ====================
+2025-08-20 16:04:28,691 - test_characters - INFO - === TESTANDO SISTEMA DE PERSONAGENS ===
+2025-08-20 16:04:28,691 - test_characters - INFO - Testando criação de personagem...
+2025-08-20 16:04:28,692 - test_characters - INFO - Testando carregamento de personagens...
+2025-08-20 16:04:28,692 - test_characters - INFO - ✅ Carregados 6 personagens
+2025-08-20 16:04:28,693 - test_characters - INFO - ✅ Personagem testado: Aragorn
+2025-08-20 16:04:28,693 - test_characters - INFO -   - HP: 11/12
+2025-08-20 16:04:28,693 - test_characters - INFO -   - Mana: 0/0
+2025-08-20 16:04:28,693 - test_characters - INFO -   - AC: 10
+2025-08-20 16:04:28,693 - main - INFO - 
+==================== Integração Aurora ====================
+2025-08-20 16:04:28,693 - test_aurora - INFO - === TESTANDO INTEGRAÇÃO AURORA BUILDER ===
+2025-08-20 16:04:28,693 - test_aurora - INFO - Testando integrador Aurora...
+2025-08-20 16:04:28,695 - test_aurora - INFO - Testando carregamento de dados Aurora...
+2025-08-20 16:04:28,699 - aurora.parser - INFO - Personagem 'Kiara Lancaster' parseado com sucesso
+2025-08-20 16:04:28,709 - aurora.parser - INFO - Personagem 'Lyllya Sonecloud' parseado com sucesso
+2025-08-20 16:04:28,713 - aurora.parser - INFO - Personagem 'Lyllya' parseado com sucesso
+2025-08-20 16:04:28,716 - aurora.parser - INFO - Personagem 'The Nameless One' parseado com sucesso
+2025-08-20 16:04:28,719 - aurora.parser - INFO - Personagem 'Nadrin MoonDesire' parseado com sucesso
+2025-08-20 16:04:28,721 - aurora.parser - INFO - Personagem 'Nadrin MoonDesire' parseado com sucesso
+2025-08-20 16:04:28,724 - aurora.parser - INFO - Personagem 'Nadrin MoonDesire' parseado com sucesso
+2025-08-20 16:04:28,728 - aurora.parser - INFO - Personagem 'The Nameless One' parseado com sucesso
+2025-08-20 16:04:28,729 - aurora.parser - INFO - Processados 8 personagens
+2025-08-20 16:04:28,729 - test_aurora - INFO - ✅ Personagens Aurora carregados: 8
+2025-08-20 16:04:28,729 - test_aurora - INFO - Testando sincronização...
+2025-08-20 16:04:28,729 - aurora.integrator - INFO - Iniciando sincronização de personagens do Aurora Builder
+2025-08-20 16:04:28,729 - aurora.integrator - DEBUG - Arquivo já processado: Aurora\Characters\Kiara_Lancaster.dnd5e
+2025-08-20 16:04:28,729 - aurora.integrator - DEBUG - Arquivo já processado: Aurora\Characters\Lyllya Stonecloud.dnd5e
+2025-08-20 16:04:28,729 - aurora.integrator - DEBUG - Arquivo já processado: Aurora\Characters\Lyllya.dnd5e
+2025-08-20 16:04:28,729 - aurora.integrator - DEBUG - Arquivo já processado: Aurora\Characters\Lylya_Stonecloud.dnd5e
+2025-08-20 16:04:28,730 - aurora.integrator - DEBUG - Arquivo já processado: Aurora\Characters\Nadrin MoonDesire.dnd5e
+2025-08-20 16:04:28,730 - aurora.integrator - DEBUG - Arquivo já processado: Aurora\Characters\Nadrin MoonDesire_archer.dnd5e
+2025-08-20 16:04:28,730 - aurora.integrator - DEBUG - Arquivo já processado: Aurora\Characters\Nadrin MoonDesire_archer_noblw.dnd5e
+2025-08-20 16:04:28,730 - aurora.integrator - DEBUG - Arquivo já processado: Aurora\Characters\The Nameless One.dnd5e
+2025-08-20 16:04:28,730 - aurora.integrator - INFO - Sincronização concluída: {'total_files': 8, 'processed_files': 0, 'new_characters': 0, 'updated_characters': 0, 'errors': 0, 'errors_details': []}
+2025-08-20 16:04:28,730 - test_aurora - INFO - ✅ Sincronização concluída: {'total_files': 8, 'processed_files': 0, 'new_characters': 0, 'updated_characters': 0, 'errors': 0, 'errors_details': []}
+2025-08-20 16:04:28,730 - main - INFO - 
+==================== Arquivo CSS ====================
+2025-08-20 16:04:28,731 - test_css - INFO - === TESTANDO ARQUIVO CSS ===
+2025-08-20 16:04:28,731 - test_css - INFO - ✅ Arquivo rpgia.css encontrado
+2025-08-20 16:04:28,731 - test_css - INFO - ✅ Arquivo CSS lido com sucesso
+2025-08-20 16:04:28,731 - main - INFO - 
+==================== Componentes UI ====================
+2025-08-20 16:04:28,731 - test_ui - INFO - === TESTANDO COMPONENTES DA UI ===
+2025-08-20 16:04:28,731 - test_ui - INFO - ✅ Todos os widgets importados com sucesso
+2025-08-20 16:04:28,731 - test_ui - INFO - ✅ Todas as telas importadas com sucesso
+2025-08-20 16:04:28,731 - test_ui - INFO - ✅ Aplicação principal importada com sucesso
+2025-08-20 16:04:28,731 - test_ui - INFO - Testando criação de widgets...
+2025-08-20 16:04:28,732 - test_ui - INFO - ✅ CharacterPanel criado com sucesso
+2025-08-20 16:04:28,732 - test_ui - INFO - ✅ InventoryPanel criado com sucesso
+2025-08-20 16:04:28,732 - test_ui - INFO - ✅ ChatPanel criado com sucesso
+2025-08-20 16:04:28,732 - test_ui - INFO - ✅ CombatPanel criado com sucesso
+2025-08-20 16:04:28,732 - main - INFO - 
+==================== Execução UI ====================
+2025-08-20 16:04:28,733 - test_ui_execution - INFO - === TESTANDO EXECUÇÃO DA UI ===
+2025-08-20 16:04:28,733 - test_ui_execution - INFO - ✅ Aplicação principal importada
+2025-08-20 16:04:28,737 - test_ui_execution - INFO - ✅ Aplicação criada com sucesso
+2025-08-20 16:04:28,737 - test_ui_execution - INFO -   - Título: RPGIA - Solo RPG System
+2025-08-20 16:04:28,738 - test_ui_execution - INFO -   - CSS Path: C:\Users\Felipe\Documents\projetos\RPGIA\rpgia.css
+2025-08-20 16:04:28,738 - test_ui_execution - INFO - ✅ Arquivo CSS encontrado
+2025-08-20 16:04:28,738 - main - INFO - 
+============================================================
+2025-08-20 16:04:28,738 - main - INFO - RELATÓRIO FINAL
+2025-08-20 16:04:28,738 - main - INFO - ============================================================
+2025-08-20 16:04:28,738 - main - INFO - ✅ TODOS OS TESTES PASSARAM! Sistema pronto para uso.
+2025-08-20 16:04:28,738 - main - INFO - 
+Log completo salvo em: logs\integration_test_20250820_160428.log

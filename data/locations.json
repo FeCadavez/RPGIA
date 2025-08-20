@@ -1,0 +1,10 @@
+[
+  {
+    "id": "loc_001",
+    "name": "Taverna do Dragão Dourado",
+    "type": "tavern",
+    "description": "Uma taverna aconchegante no centro da cidade. O cheiro de cerveja e comida caseira enche o ar.",
+    "x_coordinate": 0,
+    "y_coordinate": 0
+  }
+]

@@ -1,0 +1,20 @@
+# Dependências mínimas para RPGIA (sem compilação)
+# Estas dependências funcionam sem necessidade de compilador C
+
+# Dependências essenciais
+python-dotenv==1.0.0            # Gerenciamento de variáveis de ambiente
+requests==2.31.0                # Requisições HTTP para API do Ollama
+click==8.1.7                    # Interface de linha de comando
+
+# Dependências de logging e interface
+loguru==0.7.2                   # Logging avançado
+rich==13.7.0                    # Interface de terminal rica
+tabulate==0.9.0                 # Para exibição de tabelas
+
+# Dependências de desenvolvimento básicas
+pytest==7.4.3                   # Framework de testes
+
+# Dependências opcionais (comentadas se causarem problemas)
+# psycopg2-binary==2.9.7        # Driver PostgreSQL (requer compilador)
+# sqlalchemy==2.0.23            # ORM (requer compilador)
+# pydantic==2.5.0               # Validação (requer Rust)

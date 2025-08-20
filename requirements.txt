@@ -1,0 +1,31 @@
+# Dependências principais (versões compatíveis com Windows)
+psycopg2-binary==2.9.7          # Driver PostgreSQL para Python
+sqlalchemy==2.0.23              # ORM para banco de dados
+python-dotenv==1.0.0            # Gerenciamento de variáveis de ambiente
+requests==2.31.0                # Requisições HTTP para API do Ollama
+pydantic==2.5.0                 # Validação de dados e modelos
+click==8.1.7                    # Interface de linha de comando
+
+# Dependências de desenvolvimento
+pytest==7.4.3                   # Framework de testes
+pytest-cov==4.1.0               # Cobertura de testes
+black==23.11.0                  # Formatação de código
+flake8==6.1.0                   # Linting
+mypy==1.7.1                     # Verificação de tipos
+
+# Dependências para manipulação de dados (versões mais recentes e estáveis)
+# pandas==2.1.4                   # Comentado temporariamente - causa problemas de compilação
+openpyxl==3.1.2                 # Leitura de arquivos Excel
+xlrd==2.0.1                     # Leitura de arquivos Excel antigos
+
+# Dependências para logging e monitoramento
+loguru==0.7.2                   # Logging avançado
+rich==13.7.0                    # Interface de terminal rica
+
+# Dependências alternativas para manipulação de dados
+# Usando bibliotecas mais leves que não precisam de compilação
+tabulate==0.9.0                 # Para exibição de tabelas
+
+# Dependências para interface gráfica
+textual==0.52.1                 # Framework TUI avançado para interfaces de terminal
+textual-dev==1.5.0              # Ferramentas de desenvolvimento para textual

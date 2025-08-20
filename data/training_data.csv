@@ -1,0 +1,101 @@
+contexto,entrada_jogador,resposta_IA
+Jogador entra na taverna,entrar na taverna,Você entra na taverna e sente o aroma de cerveja e comida.
+Jogador entra na taverna,atacar,"O {npc} se aproxima com alegria contida. 'Bem-vindo, viajante', diz com sussurro misterioso. O ambiente está perigoso e você sente a presença do perigo."
+Jogador entra na taverna,estudar,"O {npc} se aproxima com alegria contida. 'Interessante...', diz com gentileza. O ambiente está melancolico e você sente a magia no ar."
+Cena 1: Jogador em situação variada,socializar,"Na biblioteca, você encontra símbolos antigos. e O ar está quente e você sente a energia da vida."
+Cena 2: Jogador em situação variada,combater,"Você esquiva elegantemente cuidadosamente pela castelo_real, sentindo a solidão do lugar. O ar está pesado com o cheiro de fumaça de lenha e você ouve água pingando."
+Cena 3: Jogador em situação variada,negociar,"Você prepara-se cuidadosamente pela torre_magica, sentindo o peso da história. O ar está pesado com o cheiro de metal oxidado e você ouve água pingando."
+Cena 4: Jogador em situação variada,navegar,"No castelo_real, você observa e sente o mistério do momento. O ambiente está loucura e você ouve música distante."
+Cena 5: Jogador em situação variada,meditar,"Você defende habilmente cuidadosamente pela cripta_lich, sentindo o mistério do momento. O ar está pesado com o cheiro de fumaça de lenha e você ouve correntes rangendo."
+Cena 6: Jogador em situação variada,intimidar,"Você ataca com precisão cuidadosamente pela forja, sentindo o mistério do momento. O ar está pesado com o cheiro de magia arcana e você ouve passos distantes."
+Cena 7: Jogador em situação variada,investigar,"Você prepara-se cuidadosamente pela masmorra, sentindo a energia da vida. O ar está pesado com o cheiro de mofo antigo e você ouve passos distantes."
+Cena 8: Jogador em situação variada,cheirar,"Você ataca com precisão cuidadosamente pela torre_magica, sentindo o mistério do momento. O ar está pesado com o cheiro de mofo antigo e você ouve vento sussurrando."
+Cena 9: Jogador em situação variada,tocar,"Na acampamento_nomade, você encontra portal mágico. g O ar está elegante e você sente a solidão do lugar."
+Cena 10: Jogador em situação variada,escutar,O troll avança com força bruta. Você contra-ataca com defesa perfeita. O cripta_lich ecoa com o som de vento sussurrando.
+Cena 11: Jogador em situação variada,fugir,"No mina_anao, você observa e sente a energia da vida. O ambiente está tenso e você ouve vento sussurrando."
+Cena 12: Jogador em situação variada,forjar,"No cripta, você defende habilmente e sente a magia no ar. O ambiente está sagrado e você ouve música distante."
+Cena 13: Jogador em situação variada,investigar,O goblin avança com graça assassina. Você ataca com precisão com momento oportuno. O cidade ecoa com o som de música distante.
+Cena 14: Jogador em situação variada,persuadir,O troll avança com brutalidade. Você ataca com precisão com posição vantajosa. O torre_magica ecoa com o som de correntes rangendo.
+Cena 15: Jogador em situação variada,fugir,"Na taverna, você encontra altar sagrado. v O ar está elegante e você sente o peso da história."
+Cena 16: Jogador em situação variada,negociar,O troll avança com graça assassina. Você observa com defesa perfeita. O laboratorio ecoa com o som de música distante.
+Cena 17: Jogador em situação variada,estudar,"Você defende habilmente cuidadosamente pela estrada, sentindo o peso da história. O ar está pesado com o cheiro de flores selvagens e você ouve passos distantes."
+Cena 18: Jogador em situação variada,forjar,"No feira, você prepara-se e sente a magia no ar. O ambiente está tenso e você ouve água pingando."
+Cena 19: Jogador em situação variada,meditar,"Você prepara-se cuidadosamente pela torre_magica, sentindo o mistério do momento. O ar está pesado com o cheiro de terra úmida e você ouve vento sussurrando."
+Cena 20: Jogador em situação variada,socializar,"Na biblioteca, você encontra símbolos antigos. e O ar está tenso e você sente a solidão do lugar."
+Cena 21: Jogador em situação variada,enganar,"Você contra-ataca cuidadosamente pela ruinas_elficas, sentindo o mistério do momento. O ar está pesado com o cheiro de terra úmida e você ouve música distante."
+Cena 22: Jogador em situação variada,investigar,"No biblioteca, você esquiva elegantemente e sente o mistério do momento. O ambiente está agitado e você ouve passos distantes."
+Cena 23: Jogador em situação variada,negociar,"Você defende habilmente cuidadosamente pela laboratorio, sentindo a magia no ar. O ar está pesado com o cheiro de mofo antigo e você ouve vozes abafadas."
+Cena 24: Jogador em situação variada,esconder,O bandido avança com determinação. Você observa com posição vantajosa. O templo ecoa com o som de vento sussurrando.
+Cena 25: Jogador em situação variada,tocar,"No mercado_escravos, você observa e sente a energia da vida. O ambiente está tranquilo e você ouve correntes rangendo."
+Cena 26: Jogador em situação variada,curar,O troll avança com agilidade. Você observa com esquiva elegante. O vila_pesqueira ecoa com o som de água pingando.
+Cena 27: Jogador em situação variada,socializar,"Você ataca com precisão cuidadosamente pela vila_pesqueira, sentindo a presença do perigo. O ar está pesado com o cheiro de metal oxidado e você ouve música distante."
+Cena 28: Jogador em situação variada,observar,O orc avança com determinação. Você prepara-se com contra-ataque devastador. O torre_magica ecoa com o som de vozes abafadas.
+Cena 29: Jogador em situação variada,navegar,"Você observa cuidadosamente pela ruinas_elficas, sentindo o mistério do momento. O ar está pesado com o cheiro de terra úmida e você ouve correntes rangendo."
+Cena 30: Jogador em situação variada,cheirar,"Você observa cuidadosamente pela torre_magica, sentindo a magia no ar. O ar está pesado com o cheiro de magia arcana e você ouve correntes rangendo."
+Cena 31: Jogador em situação variada,meditar,"Na masmorra, você encontra símbolos antigos. r O ar está perigoso e você sente a solidão do lugar."
+Cena 32: Jogador em situação variada,meditar,"Você defende habilmente cuidadosamente pela cabana, sentindo a presença do perigo. O ar está pesado com o cheiro de terra úmida e você ouve correntes rangendo."
+Cena 33: Jogador em situação variada,forjar,"No castelo_real, você ataca com precisão e sente o peso da história. O ambiente está emocional e você ouve passos distantes."
+Cena 34: Jogador em situação variada,curar,"Na navio, você encontra símbolos antigos. o O ar está agitado e você sente a magia no ar."
+Cena 35: Jogador em situação variada,socializar,"Você ataca com precisão cuidadosamente pela ruinas_elficas, sentindo o peso da história. O ar está pesado com o cheiro de magia arcana e você ouve correntes rangendo."
+Cena 36: Jogador em situação variada,socializar,"Você contra-ataca cuidadosamente pela deserto, sentindo a energia da vida. O ar está pesado com o cheiro de flores selvagens e você ouve vozes abafadas."
+Cena 37: Jogador em situação variada,escutar,O goblin avança com graça assassina. Você ataca com precisão com posição vantajosa. O pantano ecoa com o som de passos distantes.
+Cena 38: Jogador em situação variada,tocar,"Você defende habilmente cuidadosamente pela masmorra, sentindo o mistério do momento. O ar está pesado com o cheiro de magia arcana e você ouve música distante."
+Cena 39: Jogador em situação variada,navegar,"Na taverna, você encontra símbolos antigos.   O ar está elegante e você sente a energia da vida."
+Cena 40: Jogador em situação variada,forjar,"No mercado_escravos, você ataca com precisão e sente a energia da vida. O ambiente está assustador e você ouve vozes abafadas."
+Cena 41: Jogador em situação variada,estudar,O orc avança com brutalidade. Você prepara-se com contra-ataque devastador. O cidade ecoa com o som de água pingando.
+Cena 42: Jogador em situação variada,enganar,"No laboratorio, você contra-ataca e sente a presença do perigo. O ambiente está agitado e você ouve passos distantes."
+Cena 43: Jogador em situação variada,atacar,"Você esquiva elegantemente cuidadosamente pela masmorra, sentindo o mistério do momento. O ar está pesado com o cheiro de fumaça de lenha e você ouve água pingando."
+Cena 44: Jogador em situação variada,curar,"No masmorra, você ataca com precisão e sente a solidão do lugar. O ambiente está caotico e você ouve vento sussurrando."
+Cena 45: Jogador em situação variada,explorar,"Você esquiva elegantemente cuidadosamente pela portal_dimensional, sentindo a presença do perigo. O ar está pesado com o cheiro de metal oxidado e você ouve vento sussurrando."
+Cena 46: Jogador em situação variada,intimidar,"Você ataca com precisão cuidadosamente pela vila_pesqueira, sentindo a energia da vida. O ar está pesado com o cheiro de metal oxidado e você ouve vento sussurrando."
+Cena 47: Jogador em situação variada,enganar,"Na estrada, você encontra portal mágico.   O ar está agitado e você sente o mistério do momento."
+Cena 48: Jogador em situação variada,negociar,"No caverna_dragao, você contra-ataca e sente a energia da vida. O ambiente está misterioso e você ouve música distante."
+Cena 49: Jogador em situação variada,cheirar,"Você observa cuidadosamente pela ruinas_elficas, sentindo a presença do perigo. O ar está pesado com o cheiro de fumaça de lenha e você ouve correntes rangendo."
+Cena 50: Jogador em situação variada,forjar,"Na cripta_lich, você encontra portal mágico. m O ar está mortal e você sente a energia da vida."
+Cena 51: Jogador em situação variada,atacar,"Você prepara-se cuidadosamente pela pantano, sentindo a presença do perigo. O ar está pesado com o cheiro de mofo antigo e você ouve passos distantes."
+Cena 52: Jogador em situação variada,observar,"Você esquiva elegantemente cuidadosamente pela mercado_escravos, sentindo a magia no ar. O ar está pesado com o cheiro de fumaça de lenha e você ouve correntes rangendo."
+Cena 53: Jogador em situação variada,tocar,"No montanha, você observa e sente o mistério do momento. O ambiente está loucura e você ouve música distante."
+Cena 54: Jogador em situação variada,tocar,"Na feira, você encontra pedra rúnica. l O ar está intenso e você sente a presença do perigo."
+Cena 55: Jogador em situação variada,combater,"No templo, você prepara-se e sente o peso da história. O ambiente está festivo e você ouve vento sussurrando."
+Cena 56: Jogador em situação variada,estudar,"Você esquiva elegantemente cuidadosamente pela vila_pesqueira, sentindo o peso da história. O ar está pesado com o cheiro de mofo antigo e você ouve vento sussurrando."
+Cena 57: Jogador em situação variada,curar,"Na pantano, você encontra artefato perdido. i O ar está intenso e você sente a energia da vida."
+Cena 58: Jogador em situação variada,intimidar,"Você observa cuidadosamente pela estrada, sentindo a presença do perigo. O ar está pesado com o cheiro de flores selvagens e você ouve água pingando."
+Cena 59: Jogador em situação variada,enganar,O zumbi avança com determinação. Você contra-ataca com esquiva elegante. O estrada ecoa com o som de correntes rangendo.
+Cena 60: Jogador em situação variada,enganar,"No masmorra, você contra-ataca e sente o mistério do momento. O ambiente está elegante e você ouve correntes rangendo."
+Cena 61: Jogador em situação variada,curar,"Você observa cuidadosamente pela caverna_dragao, sentindo a magia no ar. O ar está pesado com o cheiro de mofo antigo e você ouve música distante."
+Cena 62: Jogador em situação variada,cheirar,O troll avança com graça assassina. Você contra-ataca com precisão mortal. O floresta ecoa com o som de vozes abafadas.
+Cena 63: Jogador em situação variada,intimidar,"No floresta, você prepara-se e sente o peso da história. O ambiente está mortal e você ouve vento sussurrando."
+Cena 64: Jogador em situação variada,persuadir,"Você prepara-se cuidadosamente pela torre_magica, sentindo o peso da história. O ar está pesado com o cheiro de fumaça de lenha e você ouve música distante."
+Cena 65: Jogador em situação variada,tocar,"No castelo, você observa e sente a solidão do lugar. O ambiente está melancolico e você ouve música distante."
+Cena 66: Jogador em situação variada,socializar,"Você prepara-se cuidadosamente pela laboratorio, sentindo a presença do perigo. O ar está pesado com o cheiro de mofo antigo e você ouve correntes rangendo."
+Cena 67: Jogador em situação variada,enganar,O bandido avança com brutalidade. Você defende habilmente com posição vantajosa. O cripta_lich ecoa com o som de vento sussurrando.
+Cena 68: Jogador em situação variada,fugir,"No laboratorio, você ataca com precisão e sente o mistério do momento. O ambiente está misterioso e você ouve música distante."
+Cena 69: Jogador em situação variada,atacar,"No cripta, você observa e sente a magia no ar. O ambiente está festivo e você ouve água pingando."
+Cena 70: Jogador em situação variada,enganar,"No montanha, você esquiva elegantemente e sente a magia no ar. O ambiente está festivo e você ouve passos distantes."
+Cena 71: Jogador em situação variada,intimidar,"Você esquiva elegantemente cuidadosamente pela laboratorio, sentindo o mistério do momento. O ar está pesado com o cheiro de terra úmida e você ouve música distante."
+Cena 72: Jogador em situação variada,escutar,"Você contra-ataca cuidadosamente pela templo, sentindo o peso da história. O ar está pesado com o cheiro de metal oxidado e você ouve correntes rangendo."
+Cena 73: Jogador em situação variada,investigar,"No cemiterio, você esquiva elegantemente e sente a solidão do lugar. O ambiente está movimentado e você ouve vozes abafadas."
+Cena 74: Jogador em situação variada,esconder,"Você prepara-se cuidadosamente pela acampamento_nomade, sentindo a solidão do lugar. O ar está pesado com o cheiro de terra úmida e você ouve correntes rangendo."
+Cena 75: Jogador em situação variada,navegar,"Você defende habilmente cuidadosamente pela cemiterio, sentindo a magia no ar. O ar está pesado com o cheiro de flores selvagens e você ouve vozes abafadas."
+Cena 76: Jogador em situação variada,fugir,"No taverna, você ataca com precisão e sente a presença do perigo. O ambiente está quente e você ouve música distante."
+Cena 77: Jogador em situação variada,observar,"Você prepara-se cuidadosamente pela ilha_deserta, sentindo a magia no ar. O ar está pesado com o cheiro de flores selvagens e você ouve água pingando."
+Cena 78: Jogador em situação variada,explorar,"Você prepara-se cuidadosamente pela navio, sentindo a magia no ar. O ar está pesado com o cheiro de terra úmida e você ouve correntes rangendo."
+Cena 79: Jogador em situação variada,forjar,"No caverna_dragao, você ataca com precisão e sente a presença do perigo. O ambiente está sagrado e você ouve água pingando."
+Cena 80: Jogador em situação variada,enganar,"No ruinas_elficas, você ataca com precisão e sente a magia no ar. O ambiente está perigoso e você ouve vozes abafadas."
+Cena 81: Jogador em situação variada,observar,"Você prepara-se cuidadosamente pela pantano, sentindo a magia no ar. O ar está pesado com o cheiro de flores selvagens e você ouve passos distantes."
+Cena 82: Jogador em situação variada,enganar,O bandido avança com astúcia. Você contra-ataca com posição vantajosa. O cidade ecoa com o som de vento sussurrando.
+Cena 83: Jogador em situação variada,enganar,O zumbi avança com brutalidade. Você esquiva elegantemente com posição vantajosa. O navio ecoa com o som de vozes abafadas.
+Cena 84: Jogador em situação variada,curar,"Você contra-ataca cuidadosamente pela templo, sentindo a magia no ar. O ar está pesado com o cheiro de magia arcana e você ouve vento sussurrando."
+Cena 85: Jogador em situação variada,navegar,"No ruinas, você ataca com precisão e sente a magia no ar. O ambiente está mortal e você ouve vozes abafadas."
+Cena 86: Jogador em situação variada,estudar,"No navio, você prepara-se e sente a presença do perigo. O ambiente está loucura e você ouve vozes abafadas."
+Cena 87: Jogador em situação variada,socializar,"Na estrada, você encontra mecanismo complexo. o O ar está misterioso e você sente a energia da vida."
+Cena 88: Jogador em situação variada,escutar,"Na templo, você encontra pedra rúnica. p O ar está caotico e você sente a energia da vida."
+Cena 89: Jogador em situação variada,explorar,"No cabana, você ataca com precisão e sente a solidão do lugar. O ambiente está melancolico e você ouve água pingando."
+Cena 90: Jogador em situação variada,intimidar,"No pantano, você prepara-se e sente a energia da vida. O ambiente está sagrado e você ouve música distante."
+Cena 91: Jogador em situação variada,estudar,"No cripta, você observa e sente a magia no ar. O ambiente está intenso e você ouve água pingando."
+Cena 92: Jogador em situação variada,navegar,O goblin avança com força bruta. Você observa com defesa perfeita. O taverna ecoa com o som de passos distantes.
+Cena 93: Jogador em situação variada,estudar,"Você contra-ataca cuidadosamente pela masmorra, sentindo a magia no ar. O ar está pesado com o cheiro de magia arcana e você ouve vozes abafadas."
+Cena 94: Jogador em situação variada,explorar,"Você observa cuidadosamente pela cripta_lich, sentindo a energia da vida. O ar está pesado com o cheiro de magia arcana e você ouve correntes rangendo."
+Cena 95: Jogador em situação variada,esconder,O zumbi avança com astúcia. Você observa com precisão mortal. O navio ecoa com o som de passos distantes.
+Cena 96: Jogador em situação variada,esconder,O zumbi avança com agilidade. Você esquiva elegantemente com momento oportuno. O ruinas ecoa com o som de vozes abafadas.
+Cena 97: Jogador em situação variada,explorar,"Você ataca com precisão cuidadosamente pela acampamento_nomade, sentindo a energia da vida. O ar está pesado com o cheiro de mofo antigo e você ouve passos distantes."

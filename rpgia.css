@@ -1,0 +1,218 @@
+/* Estilos CSS para a interface gráfica do RPGIA */
+
+/* Estilos gerais */
+Screen {
+    background: #1e1e1e;
+}
+
+/* Cabeçalhos */
+.screen-title {
+    text-align: center;
+    text-style: bold;
+    color: #f59e0b;
+    height: 3;
+    margin: 1;
+}
+
+.panel-title {
+    text-style: bold;
+    color: #4a9eff;
+    height: 2;
+    margin: 1 0;
+}
+
+.section-title {
+    text-style: bold;
+    color: #7c3aed;
+    height: 1;
+    margin: 1 0;
+}
+
+/* Containers principais */
+#main-container {
+    height: 100%;
+    width: 100%;
+}
+
+#main-screen, #combat-screen, #inventory-screen {
+    height: 100%;
+    width: 100%;
+}
+
+/* Cabeçalhos das telas */
+#main-header, #combat-header, #inventory-header {
+    height: 5;
+    border-bottom: solid #4a9eff;
+    margin-bottom: 1;
+}
+
+#main-buttons, #combat-buttons, #inventory-buttons {
+    dock: right;
+    height: 3;
+    margin: 1;
+}
+
+/* Conteúdo principal */
+#main-content, #combat-content, #inventory-content {
+    height: 1fr;
+    margin: 1;
+}
+
+/* Colunas */
+#left-column, #right-column {
+    height: 100%;
+}
+
+#combat-left, #combat-right {
+    height: 100%;
+}
+
+#inventory-left, #inventory-right {
+    height: 100%;
+}
+
+/* Painéis */
+#character-widget-container, #inventory-widget-container, #chat-widget-container, #combat-widget-container {
+    height: 1fr;
+    border: solid #4a9eff;
+    margin: 1;
+    padding: 1;
+}
+
+/* Informações do personagem */
+#character-info, #character-stats, #character-combat {
+    margin: 1 0;
+}
+
+#character-info Label, #character-stats Label, #character-combat Label {
+    height: 1;
+    margin: 0 1;
+}
+
+/* Barras de progresso */
+ProgressBar {
+    height: 1;
+    margin: 0 1;
+}
+
+#char-hp-bar {
+    color: #ef4444;
+}
+
+#char-mana-bar {
+    color: #06b6d4;
+}
+
+/* Tabelas */
+DataTable {
+    height: 1fr;
+    margin: 1;
+}
+
+/* Chat */
+#chat-history {
+    height: 1fr;
+    border: solid #7c3aed;
+    margin: 1;
+    padding: 1;
+    overflow-y: auto;
+}
+
+#chat-display {
+    height: auto;
+    min-height: 10;
+    padding: 1;
+    background: #1e293b;
+    border: solid #475569;
+}
+
+#chat-input {
+    height: 3;
+    margin: 1;
+}
+
+#chat-input-field {
+    width: 1fr;
+    margin-right: 1;
+}
+
+#send-button {
+    width: 10;
+}
+
+/* Combate */
+#combat-status {
+    height: 2;
+    margin: 1;
+}
+
+#combatants-list {
+    height: 1fr;
+    margin: 1;
+}
+
+#combat-actions {
+    height: 3;
+    margin: 1;
+}
+
+#combat-actions Button {
+    margin-right: 1;
+}
+
+/* Inventário */
+#equipped-items, #backpack-items {
+    height: 1fr;
+    margin: 1 0;
+}
+
+/* Botões */
+Button {
+    margin: 0 1;
+}
+
+Button:hover {
+    background: #f59e0b;
+}
+
+/* Labels específicos */
+#char-name, #char-class, #char-race, #char-level {
+    text-style: bold;
+    color: #4a9eff;
+}
+
+/* Status de combate */
+#combat-status-label {
+    text-style: bold;
+    color: #f97316;
+}
+
+/* Layout responsivo simplificado */
+#main-content, #combat-content, #inventory-content {
+    layout: horizontal;
+}
+
+#left-column, #right-column {
+    height: 100%;
+}
+
+/* Estados especiais */
+.danger {
+    color: #ef4444;
+    text-style: bold;
+}
+
+.warning {
+    color: #f97316;
+    text-style: bold;
+}
+
+.success {
+    color: #10b981;
+    text-style: bold;
+}
+
+.info {
+    color: #06b6d4;
+    text-style: bold;
+}

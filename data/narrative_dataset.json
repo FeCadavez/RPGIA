@@ -1,0 +1,1494 @@
+{
+  "narrative_examples": [
+    {
+      "id": 1,
+      "contexto": "Jogador entra na taverna",
+      "entrada_jogador": "entrar na taverna",
+      "resposta_IA": "Você entra na taverna e sente o aroma de cerveja e comida.",
+      "tipo": "interacao_social",
+      "local": "taverna",
+      "clima": "acolhedor"
+    },
+    {
+      "id": 2,
+      "contexto": "Jogador entra na taverna",
+      "entrada_jogador": "atacar",
+      "resposta_IA": "O {npc} se aproxima com alegria contida. 'Bem-vindo, viajante', diz com sussurro misterioso. O ambiente está perigoso e você sente a presença do perigo.",
+      "tipo": "interacao_social",
+      "local": "laboratorio",
+      "clima": "perigoso"
+    },
+    {
+      "id": 2,
+      "contexto": "Jogador entra na taverna",
+      "entrada_jogador": "estudar",
+      "resposta_IA": "O {npc} se aproxima com alegria contida. 'Interessante...', diz com gentileza. O ambiente está melancolico e você sente a magia no ar.",
+      "tipo": "interacao_social",
+      "local": "cripta",
+      "clima": "melancolico"
+    },
+    {
+      "id": 2,
+      "contexto": "Cena 1: Jogador em situação variada",
+      "entrada_jogador": "socializar",
+      "tipo": "puzzle",
+      "local": "biblioteca",
+      "clima": "quente",
+      "sentidos": [
+        "audicao",
+        "visao"
+      ],
+      "resposta_IA": "Na biblioteca, você encontra símbolos antigos. e O ar está quente e você sente a energia da vida."
+    },
+    {
+      "id": 3,
+      "contexto": "Cena 2: Jogador em situação variada",
+      "entrada_jogador": "combater",
+      "tipo": "social",
+      "local": "castelo_real",
+      "clima": "misterioso",
+      "sentidos": [
+        "audicao",
+        "tato",
+        "visao",
+        "olfato"
+      ],
+      "npc": "guerreiro",
+      "resposta_IA": "Você esquiva elegantemente cuidadosamente pela castelo_real, sentindo a solidão do lugar. O ar está pesado com o cheiro de fumaça de lenha e você ouve água pingando."
+    },
+    {
+      "id": 4,
+      "contexto": "Cena 3: Jogador em situação variada",
+      "entrada_jogador": "negociar",
+      "tipo": "exploracao",
+      "local": "torre_magica",
+      "clima": "quente",
+      "sentidos": [
+        "olfato",
+        "tato"
+      ],
+      "resposta_IA": "Você prepara-se cuidadosamente pela torre_magica, sentindo o peso da história. O ar está pesado com o cheiro de metal oxidado e você ouve água pingando."
+    },
+    {
+      "id": 5,
+      "contexto": "Cena 4: Jogador em situação variada",
+      "entrada_jogador": "navegar",
+      "tipo": "recuperacao",
+      "local": "castelo_real",
+      "clima": "loucura",
+      "sentidos": [
+        "audicao",
+        "olfato",
+        "visao",
+        "tato"
+      ],
+      "resposta_IA": "No castelo_real, você observa e sente o mistério do momento. O ambiente está loucura e você ouve música distante."
+    },
+    {
+      "id": 6,
+      "contexto": "Cena 5: Jogador em situação variada",
+      "entrada_jogador": "meditar",
+      "tipo": "social",
+      "local": "cripta_lich",
+      "clima": "melancolico",
+      "sentidos": [
+        "olfato",
+        "visao",
+        "audicao",
+        "tato"
+      ],
+      "npc": "bruxo",
+      "resposta_IA": "Você defende habilmente cuidadosamente pela cripta_lich, sentindo o mistério do momento. O ar está pesado com o cheiro de fumaça de lenha e você ouve correntes rangendo."
+    },
+    {
+      "id": 7,
+      "contexto": "Cena 6: Jogador em situação variada",
+      "entrada_jogador": "intimidar",
+      "tipo": "social",
+      "local": "forja",
+      "clima": "emocional",
+      "sentidos": [
+        "olfato",
+        "audicao"
+      ],
+      "npc": "clérigo",
+      "resposta_IA": "Você ataca com precisão cuidadosamente pela forja, sentindo o mistério do momento. O ar está pesado com o cheiro de magia arcana e você ouve passos distantes."
+    },
+    {
+      "id": 8,
+      "contexto": "Cena 7: Jogador em situação variada",
+      "entrada_jogador": "investigar",
+      "tipo": "exploracao",
+      "local": "masmorra",
+      "clima": "festivo",
+      "sentidos": [
+        "olfato",
+        "audicao",
+        "tato"
+      ],
+      "resposta_IA": "Você prepara-se cuidadosamente pela masmorra, sentindo a energia da vida. O ar está pesado com o cheiro de mofo antigo e você ouve passos distantes."
+    },
+    {
+      "id": 9,
+      "contexto": "Cena 8: Jogador em situação variada",
+      "entrada_jogador": "cheirar",
+      "tipo": "exploracao",
+      "local": "torre_magica",
+      "clima": "mortal",
+      "sentidos": [
+        "visao",
+        "audicao",
+        "olfato",
+        "tato"
+      ],
+      "resposta_IA": "Você ataca com precisão cuidadosamente pela torre_magica, sentindo o mistério do momento. O ar está pesado com o cheiro de mofo antigo e você ouve vento sussurrando."
+    },
+    {
+      "id": 10,
+      "contexto": "Cena 9: Jogador em situação variada",
+      "entrada_jogador": "tocar",
+      "tipo": "puzzle",
+      "local": "acampamento_nomade",
+      "clima": "elegante",
+      "sentidos": [
+        "olfato",
+        "visao"
+      ],
+      "resposta_IA": "Na acampamento_nomade, você encontra portal mágico. g O ar está elegante e você sente a solidão do lugar."
+    },
+    {
+      "id": 11,
+      "contexto": "Cena 10: Jogador em situação variada",
+      "entrada_jogador": "escutar",
+      "tipo": "combate",
+      "local": "cripta_lich",
+      "clima": "quente",
+      "sentidos": [
+        "tato",
+        "olfato",
+        "visao",
+        "audicao"
+      ],
+      "inimigo": "zumbi",
+      "resposta_IA": "O troll avança com força bruta. Você contra-ataca com defesa perfeita. O cripta_lich ecoa com o som de vento sussurrando."
+    },
+    {
+      "id": 12,
+      "contexto": "Cena 11: Jogador em situação variada",
+      "entrada_jogador": "fugir",
+      "tipo": "recuperacao",
+      "local": "mina_anao",
+      "clima": "tenso",
+      "sentidos": [
+        "audicao",
+        "tato",
+        "olfato"
+      ],
+      "resposta_IA": "No mina_anao, você observa e sente a energia da vida. O ambiente está tenso e você ouve vento sussurrando."
+    },
+    {
+      "id": 13,
+      "contexto": "Cena 12: Jogador em situação variada",
+      "entrada_jogador": "forjar",
+      "tipo": "recuperacao",
+      "local": "cripta",
+      "clima": "sagrado",
+      "sentidos": [
+        "olfato",
+        "tato"
+      ],
+      "resposta_IA": "No cripta, você defende habilmente e sente a magia no ar. O ambiente está sagrado e você ouve música distante."
+    },
+    {
+      "id": 14,
+      "contexto": "Cena 13: Jogador em situação variada",
+      "entrada_jogador": "investigar",
+      "tipo": "combate",
+      "local": "cidade",
+      "clima": "emocional",
+      "sentidos": [
+        "audicao",
+        "tato",
+        "visao",
+        "olfato"
+      ],
+      "inimigo": "bugbear",
+      "resposta_IA": "O goblin avança com graça assassina. Você ataca com precisão com momento oportuno. O cidade ecoa com o som de música distante."
+    },
+    {
+      "id": 15,
+      "contexto": "Cena 14: Jogador em situação variada",
+      "entrada_jogador": "persuadir",
+      "tipo": "combate",
+      "local": "torre_magica",
+      "clima": "loucura",
+      "sentidos": [
+        "tato",
+        "olfato",
+        "visao"
+      ],
+      "inimigo": "dragão",
+      "resposta_IA": "O troll avança com brutalidade. Você ataca com precisão com posição vantajosa. O torre_magica ecoa com o som de correntes rangendo."
+    },
+    {
+      "id": 16,
+      "contexto": "Cena 15: Jogador em situação variada",
+      "entrada_jogador": "fugir",
+      "tipo": "puzzle",
+      "local": "taverna",
+      "clima": "elegante",
+      "sentidos": [
+        "tato",
+        "audicao",
+        "olfato"
+      ],
+      "resposta_IA": "Na taverna, você encontra altar sagrado. v O ar está elegante e você sente o peso da história."
+    },
+    {
+      "id": 17,
+      "contexto": "Cena 16: Jogador em situação variada",
+      "entrada_jogador": "negociar",
+      "tipo": "combate",
+      "local": "laboratorio",
+      "clima": "intenso",
+      "sentidos": [
+        "audicao",
+        "visao"
+      ],
+      "inimigo": "zumbi",
+      "resposta_IA": "O troll avança com graça assassina. Você observa com defesa perfeita. O laboratorio ecoa com o som de música distante."
+    },
+    {
+      "id": 18,
+      "contexto": "Cena 17: Jogador em situação variada",
+      "entrada_jogador": "estudar",
+      "tipo": "exploracao",
+      "local": "estrada",
+      "clima": "acolhedor",
+      "sentidos": [
+        "audicao",
+        "visao",
+        "olfato"
+      ],
+      "resposta_IA": "Você defende habilmente cuidadosamente pela estrada, sentindo o peso da história. O ar está pesado com o cheiro de flores selvagens e você ouve passos distantes."
+    },
+    {
+      "id": 19,
+      "contexto": "Cena 18: Jogador em situação variada",
+      "entrada_jogador": "forjar",
+      "tipo": "recuperacao",
+      "local": "feira",
+      "clima": "tenso",
+      "sentidos": [
+        "tato",
+        "visao",
+        "audicao",
+        "olfato"
+      ],
+      "resposta_IA": "No feira, você prepara-se e sente a magia no ar. O ambiente está tenso e você ouve água pingando."
+    },
+    {
+      "id": 20,
+      "contexto": "Cena 19: Jogador em situação variada",
+      "entrada_jogador": "meditar",
+      "tipo": "social",
+      "local": "torre_magica",
+      "clima": "perigoso",
+      "sentidos": [
+        "visao",
+        "tato"
+      ],
+      "npc": "monge",
+      "resposta_IA": "Você prepara-se cuidadosamente pela torre_magica, sentindo o mistério do momento. O ar está pesado com o cheiro de terra úmida e você ouve vento sussurrando."
+    },
+    {
+      "id": 21,
+      "contexto": "Cena 20: Jogador em situação variada",
+      "entrada_jogador": "socializar",
+      "tipo": "puzzle",
+      "local": "biblioteca",
+      "clima": "tenso",
+      "sentidos": [
+        "visao",
+        "tato",
+        "audicao"
+      ],
+      "resposta_IA": "Na biblioteca, você encontra símbolos antigos. e O ar está tenso e você sente a solidão do lugar."
+    },
+    {
+      "id": 22,
+      "contexto": "Cena 21: Jogador em situação variada",
+      "entrada_jogador": "enganar",
+      "tipo": "exploracao",
+      "local": "ruinas_elficas",
+      "clima": "emocional",
+      "sentidos": [
+        "visao",
+        "olfato"
+      ],
+      "resposta_IA": "Você contra-ataca cuidadosamente pela ruinas_elficas, sentindo o mistério do momento. O ar está pesado com o cheiro de terra úmida e você ouve música distante."
+    },
+    {
+      "id": 23,
+      "contexto": "Cena 22: Jogador em situação variada",
+      "entrada_jogador": "investigar",
+      "tipo": "recuperacao",
+      "local": "biblioteca",
+      "clima": "agitado",
+      "sentidos": [
+        "tato",
+        "audicao",
+        "visao",
+        "olfato"
+      ],
+      "resposta_IA": "No biblioteca, você esquiva elegantemente e sente o mistério do momento. O ambiente está agitado e você ouve passos distantes."
+    },
+    {
+      "id": 24,
+      "contexto": "Cena 23: Jogador em situação variada",
+      "entrada_jogador": "negociar",
+      "tipo": "exploracao",
+      "local": "laboratorio",
+      "clima": "mortal",
+      "sentidos": [
+        "visao",
+        "tato",
+        "olfato"
+      ],
+      "resposta_IA": "Você defende habilmente cuidadosamente pela laboratorio, sentindo a magia no ar. O ar está pesado com o cheiro de mofo antigo e você ouve vozes abafadas."
+    },
+    {
+      "id": 25,
+      "contexto": "Cena 24: Jogador em situação variada",
+      "entrada_jogador": "esconder",
+      "tipo": "combate",
+      "local": "templo",
+      "clima": "festivo",
+      "sentidos": [
+        "tato",
+        "visao",
+        "olfato",
+        "audicao"
+      ],
+      "inimigo": "fada_maligna",
+      "resposta_IA": "O bandido avança com determinação. Você observa com posição vantajosa. O templo ecoa com o som de vento sussurrando."
+    },
+    {
+      "id": 26,
+      "contexto": "Cena 25: Jogador em situação variada",
+      "entrada_jogador": "tocar",
+      "tipo": "recuperacao",
+      "local": "mercado_escravos",
+      "clima": "tranquilo",
+      "sentidos": [
+        "olfato",
+        "tato",
+        "visao",
+        "audicao"
+      ],
+      "resposta_IA": "No mercado_escravos, você observa e sente a energia da vida. O ambiente está tranquilo e você ouve correntes rangendo."
+    },
+    {
+      "id": 27,
+      "contexto": "Cena 26: Jogador em situação variada",
+      "entrada_jogador": "curar",
+      "tipo": "combate",
+      "local": "vila_pesqueira",
+      "clima": "movimentado",
+      "sentidos": [
+        "visao",
+        "olfato",
+        "tato",
+        "audicao"
+      ],
+      "inimigo": "ogro",
+      "resposta_IA": "O troll avança com agilidade. Você observa com esquiva elegante. O vila_pesqueira ecoa com o som de água pingando."
+    },
+    {
+      "id": 28,
+      "contexto": "Cena 27: Jogador em situação variada",
+      "entrada_jogador": "socializar",
+      "tipo": "exploracao",
+      "local": "vila_pesqueira",
+      "clima": "festivo",
+      "sentidos": [
+        "visao",
+        "olfato",
+        "audicao",
+        "tato"
+      ],
+      "resposta_IA": "Você ataca com precisão cuidadosamente pela vila_pesqueira, sentindo a presença do perigo. O ar está pesado com o cheiro de metal oxidado e você ouve música distante."
+    },
+    {
+      "id": 29,
+      "contexto": "Cena 28: Jogador em situação variada",
+      "entrada_jogador": "observar",
+      "tipo": "combate",
+      "local": "torre_magica",
+      "clima": "movimentado",
+      "sentidos": [
+        "visao",
+        "audicao"
+      ],
+      "inimigo": "bugbear",
+      "resposta_IA": "O orc avança com determinação. Você prepara-se com contra-ataque devastador. O torre_magica ecoa com o som de vozes abafadas."
+    },
+    {
+      "id": 30,
+      "contexto": "Cena 29: Jogador em situação variada",
+      "entrada_jogador": "navegar",
+      "tipo": "exploracao",
+      "local": "ruinas_elficas",
+      "clima": "competitivo",
+      "sentidos": [
+        "visao",
+        "audicao"
+      ],
+      "resposta_IA": "Você observa cuidadosamente pela ruinas_elficas, sentindo o mistério do momento. O ar está pesado com o cheiro de terra úmida e você ouve correntes rangendo."
+    },
+    {
+      "id": 31,
+      "contexto": "Cena 30: Jogador em situação variada",
+      "entrada_jogador": "cheirar",
+      "tipo": "social",
+      "local": "torre_magica",
+      "clima": "agitado",
+      "sentidos": [
+        "tato",
+        "visao"
+      ],
+      "npc": "prefeito",
+      "resposta_IA": "Você observa cuidadosamente pela torre_magica, sentindo a magia no ar. O ar está pesado com o cheiro de magia arcana e você ouve correntes rangendo."
+    },
+    {
+      "id": 32,
+      "contexto": "Cena 31: Jogador em situação variada",
+      "entrada_jogador": "meditar",
+      "tipo": "puzzle",
+      "local": "masmorra",
+      "clima": "perigoso",
+      "sentidos": [
+        "tato",
+        "visao"
+      ],
+      "resposta_IA": "Na masmorra, você encontra símbolos antigos. r O ar está perigoso e você sente a solidão do lugar."
+    },
+    {
+      "id": 33,
+      "contexto": "Cena 32: Jogador em situação variada",
+      "entrada_jogador": "meditar",
+      "tipo": "exploracao",
+      "local": "cabana",
+      "clima": "sagrado",
+      "sentidos": [
+        "olfato",
+        "visao",
+        "audicao"
+      ],
+      "resposta_IA": "Você defende habilmente cuidadosamente pela cabana, sentindo a presença do perigo. O ar está pesado com o cheiro de terra úmida e você ouve correntes rangendo."
+    },
+    {
+      "id": 34,
+      "contexto": "Cena 33: Jogador em situação variada",
+      "entrada_jogador": "forjar",
+      "tipo": "recuperacao",
+      "local": "castelo_real",
+      "clima": "emocional",
+      "sentidos": [
+        "tato",
+        "olfato",
+        "visao"
+      ],
+      "resposta_IA": "No castelo_real, você ataca com precisão e sente o peso da história. O ambiente está emocional e você ouve passos distantes."
+    },
+    {
+      "id": 35,
+      "contexto": "Cena 34: Jogador em situação variada",
+      "entrada_jogador": "curar",
+      "tipo": "puzzle",
+      "local": "navio",
+      "clima": "agitado",
+      "sentidos": [
+        "visao",
+        "olfato"
+      ],
+      "resposta_IA": "Na navio, você encontra símbolos antigos. o O ar está agitado e você sente a magia no ar."
+    },
+    {
+      "id": 36,
+      "contexto": "Cena 35: Jogador em situação variada",
+      "entrada_jogador": "socializar",
+      "tipo": "social",
+      "local": "ruinas_elficas",
+      "clima": "movimentado",
+      "sentidos": [
+        "tato",
+        "visao",
+        "olfato",
+        "audicao"
+      ],
+      "npc": "taverneiro",
+      "resposta_IA": "Você ataca com precisão cuidadosamente pela ruinas_elficas, sentindo o peso da história. O ar está pesado com o cheiro de magia arcana e você ouve correntes rangendo."
+    },
+    {
+      "id": 37,
+      "contexto": "Cena 36: Jogador em situação variada",
+      "entrada_jogador": "socializar",
+      "tipo": "exploracao",
+      "local": "deserto",
+      "clima": "sagrado",
+      "sentidos": [
+        "audicao",
+        "tato"
+      ],
+      "resposta_IA": "Você contra-ataca cuidadosamente pela deserto, sentindo a energia da vida. O ar está pesado com o cheiro de flores selvagens e você ouve vozes abafadas."
+    },
+    {
+      "id": 38,
+      "contexto": "Cena 37: Jogador em situação variada",
+      "entrada_jogador": "escutar",
+      "tipo": "combate",
+      "local": "pantano",
+      "clima": "intenso",
+      "sentidos": [
+        "audicao",
+        "olfato",
+        "tato",
+        "visao"
+      ],
+      "inimigo": "lobo",
+      "resposta_IA": "O goblin avança com graça assassina. Você ataca com precisão com posição vantajosa. O pantano ecoa com o som de passos distantes."
+    },
+    {
+      "id": 39,
+      "contexto": "Cena 38: Jogador em situação variada",
+      "entrada_jogador": "tocar",
+      "tipo": "exploracao",
+      "local": "masmorra",
+      "clima": "sagrado",
+      "sentidos": [
+        "visao",
+        "audicao",
+        "tato",
+        "olfato"
+      ],
+      "resposta_IA": "Você defende habilmente cuidadosamente pela masmorra, sentindo o mistério do momento. O ar está pesado com o cheiro de magia arcana e você ouve música distante."
+    },
+    {
+      "id": 40,
+      "contexto": "Cena 39: Jogador em situação variada",
+      "entrada_jogador": "navegar",
+      "tipo": "puzzle",
+      "local": "taverna",
+      "clima": "elegante",
+      "sentidos": [
+        "tato",
+        "visao"
+      ],
+      "resposta_IA": "Na taverna, você encontra símbolos antigos.   O ar está elegante e você sente a energia da vida."
+    },
+    {
+      "id": 41,
+      "contexto": "Cena 40: Jogador em situação variada",
+      "entrada_jogador": "forjar",
+      "tipo": "recuperacao",
+      "local": "mercado_escravos",
+      "clima": "assustador",
+      "sentidos": [
+        "audicao",
+        "tato",
+        "olfato",
+        "visao"
+      ],
+      "resposta_IA": "No mercado_escravos, você ataca com precisão e sente a energia da vida. O ambiente está assustador e você ouve vozes abafadas."
+    },
+    {
+      "id": 42,
+      "contexto": "Cena 41: Jogador em situação variada",
+      "entrada_jogador": "estudar",
+      "tipo": "combate",
+      "local": "cidade",
+      "clima": "sagrado",
+      "sentidos": [
+        "audicao",
+        "visao",
+        "tato",
+        "olfato"
+      ],
+      "inimigo": "lobo",
+      "resposta_IA": "O orc avança com brutalidade. Você prepara-se com contra-ataque devastador. O cidade ecoa com o som de água pingando."
+    },
+    {
+      "id": 43,
+      "contexto": "Cena 42: Jogador em situação variada",
+      "entrada_jogador": "enganar",
+      "tipo": "recuperacao",
+      "local": "laboratorio",
+      "clima": "agitado",
+      "sentidos": [
+        "tato",
+        "audicao",
+        "olfato",
+        "visao"
+      ],
+      "resposta_IA": "No laboratorio, você contra-ataca e sente a presença do perigo. O ambiente está agitado e você ouve passos distantes."
+    },
+    {
+      "id": 44,
+      "contexto": "Cena 43: Jogador em situação variada",
+      "entrada_jogador": "atacar",
+      "tipo": "social",
+      "local": "masmorra",
+      "clima": "festivo",
+      "sentidos": [
+        "olfato",
+        "tato",
+        "audicao",
+        "visao"
+      ],
+      "npc": "bibliotecario",
+      "resposta_IA": "Você esquiva elegantemente cuidadosamente pela masmorra, sentindo o mistério do momento. O ar está pesado com o cheiro de fumaça de lenha e você ouve água pingando."
+    },
+    {
+      "id": 45,
+      "contexto": "Cena 44: Jogador em situação variada",
+      "entrada_jogador": "curar",
+      "tipo": "recuperacao",
+      "local": "masmorra",
+      "clima": "caotico",
+      "sentidos": [
+        "olfato",
+        "audicao",
+        "visao",
+        "tato"
+      ],
+      "resposta_IA": "No masmorra, você ataca com precisão e sente a solidão do lugar. O ambiente está caotico e você ouve vento sussurrando."
+    },
+    {
+      "id": 46,
+      "contexto": "Cena 45: Jogador em situação variada",
+      "entrada_jogador": "explorar",
+      "tipo": "social",
+      "local": "portal_dimensional",
+      "clima": "agitado",
+      "sentidos": [
+        "visao",
+        "tato"
+      ],
+      "npc": "guarda",
+      "resposta_IA": "Você esquiva elegantemente cuidadosamente pela portal_dimensional, sentindo a presença do perigo. O ar está pesado com o cheiro de metal oxidado e você ouve vento sussurrando."
+    },
+    {
+      "id": 47,
+      "contexto": "Cena 46: Jogador em situação variada",
+      "entrada_jogador": "intimidar",
+      "tipo": "exploracao",
+      "local": "vila_pesqueira",
+      "clima": "competitivo",
+      "sentidos": [
+        "olfato",
+        "visao",
+        "audicao",
+        "tato"
+      ],
+      "resposta_IA": "Você ataca com precisão cuidadosamente pela vila_pesqueira, sentindo a energia da vida. O ar está pesado com o cheiro de metal oxidado e você ouve vento sussurrando."
+    },
+    {
+      "id": 48,
+      "contexto": "Cena 47: Jogador em situação variada",
+      "entrada_jogador": "enganar",
+      "tipo": "puzzle",
+      "local": "estrada",
+      "clima": "agitado",
+      "sentidos": [
+        "tato",
+        "visao",
+        "olfato",
+        "audicao"
+      ],
+      "resposta_IA": "Na estrada, você encontra portal mágico.   O ar está agitado e você sente o mistério do momento."
+    },
+    {
+      "id": 49,
+      "contexto": "Cena 48: Jogador em situação variada",
+      "entrada_jogador": "negociar",
+      "tipo": "recuperacao",
+      "local": "caverna_dragao",
+      "clima": "misterioso",
+      "sentidos": [
+        "tato",
+        "visao",
+        "olfato"
+      ],
+      "resposta_IA": "No caverna_dragao, você contra-ataca e sente a energia da vida. O ambiente está misterioso e você ouve música distante."
+    },
+    {
+      "id": 50,
+      "contexto": "Cena 49: Jogador em situação variada",
+      "entrada_jogador": "cheirar",
+      "tipo": "social",
+      "local": "ruinas_elficas",
+      "clima": "emocional",
+      "sentidos": [
+        "visao",
+        "olfato",
+        "audicao"
+      ],
+      "npc": "bruxo",
+      "resposta_IA": "Você observa cuidadosamente pela ruinas_elficas, sentindo a presença do perigo. O ar está pesado com o cheiro de fumaça de lenha e você ouve correntes rangendo."
+    },
+    {
+      "id": 51,
+      "contexto": "Cena 50: Jogador em situação variada",
+      "entrada_jogador": "forjar",
+      "tipo": "puzzle",
+      "local": "cripta_lich",
+      "clima": "mortal",
+      "sentidos": [
+        "audicao",
+        "visao",
+        "tato"
+      ],
+      "resposta_IA": "Na cripta_lich, você encontra portal mágico. m O ar está mortal e você sente a energia da vida."
+    },
+    {
+      "id": 52,
+      "contexto": "Cena 51: Jogador em situação variada",
+      "entrada_jogador": "atacar",
+      "tipo": "exploracao",
+      "local": "pantano",
+      "clima": "movimentado",
+      "sentidos": [
+        "tato",
+        "visao",
+        "audicao"
+      ],
+      "resposta_IA": "Você prepara-se cuidadosamente pela pantano, sentindo a presença do perigo. O ar está pesado com o cheiro de mofo antigo e você ouve passos distantes."
+    },
+    {
+      "id": 53,
+      "contexto": "Cena 52: Jogador em situação variada",
+      "entrada_jogador": "observar",
+      "tipo": "exploracao",
+      "local": "mercado_escravos",
+      "clima": "melancolico",
+      "sentidos": [
+        "visao",
+        "olfato"
+      ],
+      "resposta_IA": "Você esquiva elegantemente cuidadosamente pela mercado_escravos, sentindo a magia no ar. O ar está pesado com o cheiro de fumaça de lenha e você ouve correntes rangendo."
+    },
+    {
+      "id": 54,
+      "contexto": "Cena 53: Jogador em situação variada",
+      "entrada_jogador": "tocar",
+      "tipo": "recuperacao",
+      "local": "montanha",
+      "clima": "loucura",
+      "sentidos": [
+        "audicao",
+        "olfato"
+      ],
+      "resposta_IA": "No montanha, você observa e sente o mistério do momento. O ambiente está loucura e você ouve música distante."
+    },
+    {
+      "id": 55,
+      "contexto": "Cena 54: Jogador em situação variada",
+      "entrada_jogador": "tocar",
+      "tipo": "puzzle",
+      "local": "feira",
+      "clima": "intenso",
+      "sentidos": [
+        "tato",
+        "audicao",
+        "olfato"
+      ],
+      "resposta_IA": "Na feira, você encontra pedra rúnica. l O ar está intenso e você sente a presença do perigo."
+    },
+    {
+      "id": 56,
+      "contexto": "Cena 55: Jogador em situação variada",
+      "entrada_jogador": "combater",
+      "tipo": "recuperacao",
+      "local": "templo",
+      "clima": "festivo",
+      "sentidos": [
+        "audicao",
+        "visao",
+        "olfato",
+        "tato"
+      ],
+      "resposta_IA": "No templo, você prepara-se e sente o peso da história. O ambiente está festivo e você ouve vento sussurrando."
+    },
+    {
+      "id": 57,
+      "contexto": "Cena 56: Jogador em situação variada",
+      "entrada_jogador": "estudar",
+      "tipo": "social",
+      "local": "vila_pesqueira",
+      "clima": "emocional",
+      "sentidos": [
+        "olfato",
+        "audicao"
+      ],
+      "npc": "guerreiro",
+      "resposta_IA": "Você esquiva elegantemente cuidadosamente pela vila_pesqueira, sentindo o peso da história. O ar está pesado com o cheiro de mofo antigo e você ouve vento sussurrando."
+    },
+    {
+      "id": 58,
+      "contexto": "Cena 57: Jogador em situação variada",
+      "entrada_jogador": "curar",
+      "tipo": "puzzle",
+      "local": "pantano",
+      "clima": "intenso",
+      "sentidos": [
+        "audicao",
+        "olfato"
+      ],
+      "resposta_IA": "Na pantano, você encontra artefato perdido. i O ar está intenso e você sente a energia da vida."
+    },
+    {
+      "id": 59,
+      "contexto": "Cena 58: Jogador em situação variada",
+      "entrada_jogador": "intimidar",
+      "tipo": "social",
+      "local": "estrada",
+      "clima": "sombrio",
+      "sentidos": [
+        "olfato",
+        "tato",
+        "audicao",
+        "visao"
+      ],
+      "npc": "ferreiro",
+      "resposta_IA": "Você observa cuidadosamente pela estrada, sentindo a presença do perigo. O ar está pesado com o cheiro de flores selvagens e você ouve água pingando."
+    },
+    {
+      "id": 60,
+      "contexto": "Cena 59: Jogador em situação variada",
+      "entrada_jogador": "enganar",
+      "tipo": "combate",
+      "local": "estrada",
+      "clima": "caotico",
+      "sentidos": [
+        "visao",
+        "audicao"
+      ],
+      "inimigo": "elemental",
+      "resposta_IA": "O zumbi avança com determinação. Você contra-ataca com esquiva elegante. O estrada ecoa com o som de correntes rangendo."
+    },
+    {
+      "id": 61,
+      "contexto": "Cena 60: Jogador em situação variada",
+      "entrada_jogador": "enganar",
+      "tipo": "recuperacao",
+      "local": "masmorra",
+      "clima": "elegante",
+      "sentidos": [
+        "visao",
+        "tato"
+      ],
+      "resposta_IA": "No masmorra, você contra-ataca e sente o mistério do momento. O ambiente está elegante e você ouve correntes rangendo."
+    },
+    {
+      "id": 62,
+      "contexto": "Cena 61: Jogador em situação variada",
+      "entrada_jogador": "curar",
+      "tipo": "exploracao",
+      "local": "caverna_dragao",
+      "clima": "agitado",
+      "sentidos": [
+        "visao",
+        "tato",
+        "audicao"
+      ],
+      "resposta_IA": "Você observa cuidadosamente pela caverna_dragao, sentindo a magia no ar. O ar está pesado com o cheiro de mofo antigo e você ouve música distante."
+    },
+    {
+      "id": 63,
+      "contexto": "Cena 62: Jogador em situação variada",
+      "entrada_jogador": "cheirar",
+      "tipo": "combate",
+      "local": "floresta",
+      "clima": "tenso",
+      "sentidos": [
+        "tato",
+        "visao"
+      ],
+      "inimigo": "serpente",
+      "resposta_IA": "O troll avança com graça assassina. Você contra-ataca com precisão mortal. O floresta ecoa com o som de vozes abafadas."
+    },
+    {
+      "id": 64,
+      "contexto": "Cena 63: Jogador em situação variada",
+      "entrada_jogador": "intimidar",
+      "tipo": "recuperacao",
+      "local": "floresta",
+      "clima": "mortal",
+      "sentidos": [
+        "olfato",
+        "visao"
+      ],
+      "resposta_IA": "No floresta, você prepara-se e sente o peso da história. O ambiente está mortal e você ouve vento sussurrando."
+    },
+    {
+      "id": 65,
+      "contexto": "Cena 64: Jogador em situação variada",
+      "entrada_jogador": "persuadir",
+      "tipo": "social",
+      "local": "torre_magica",
+      "clima": "misterioso",
+      "sentidos": [
+        "visao",
+        "tato",
+        "audicao",
+        "olfato"
+      ],
+      "npc": "paladino",
+      "resposta_IA": "Você prepara-se cuidadosamente pela torre_magica, sentindo o peso da história. O ar está pesado com o cheiro de fumaça de lenha e você ouve música distante."
+    },
+    {
+      "id": 66,
+      "contexto": "Cena 65: Jogador em situação variada",
+      "entrada_jogador": "tocar",
+      "tipo": "recuperacao",
+      "local": "castelo",
+      "clima": "melancolico",
+      "sentidos": [
+        "visao",
+        "tato"
+      ],
+      "resposta_IA": "No castelo, você observa e sente a solidão do lugar. O ambiente está melancolico e você ouve música distante."
+    },
+    {
+      "id": 67,
+      "contexto": "Cena 66: Jogador em situação variada",
+      "entrada_jogador": "socializar",
+      "tipo": "social",
+      "local": "laboratorio",
+      "clima": "competitivo",
+      "sentidos": [
+        "audicao",
+        "tato",
+        "olfato"
+      ],
+      "npc": "feiticeiro",
+      "resposta_IA": "Você prepara-se cuidadosamente pela laboratorio, sentindo a presença do perigo. O ar está pesado com o cheiro de mofo antigo e você ouve correntes rangendo."
+    },
+    {
+      "id": 68,
+      "contexto": "Cena 67: Jogador em situação variada",
+      "entrada_jogador": "enganar",
+      "tipo": "combate",
+      "local": "cripta_lich",
+      "clima": "competitivo",
+      "sentidos": [
+        "audicao",
+        "olfato",
+        "tato",
+        "visao"
+      ],
+      "inimigo": "serpente",
+      "resposta_IA": "O bandido avança com brutalidade. Você defende habilmente com posição vantajosa. O cripta_lich ecoa com o som de vento sussurrando."
+    },
+    {
+      "id": 69,
+      "contexto": "Cena 68: Jogador em situação variada",
+      "entrada_jogador": "fugir",
+      "tipo": "recuperacao",
+      "local": "laboratorio",
+      "clima": "misterioso",
+      "sentidos": [
+        "olfato",
+        "visao",
+        "tato",
+        "audicao"
+      ],
+      "resposta_IA": "No laboratorio, você ataca com precisão e sente o mistério do momento. O ambiente está misterioso e você ouve música distante."
+    },
+    {
+      "id": 70,
+      "contexto": "Cena 69: Jogador em situação variada",
+      "entrada_jogador": "atacar",
+      "tipo": "recuperacao",
+      "local": "cripta",
+      "clima": "festivo",
+      "sentidos": [
+        "tato",
+        "olfato",
+        "visao"
+      ],
+      "resposta_IA": "No cripta, você observa e sente a magia no ar. O ambiente está festivo e você ouve água pingando."
+    },
+    {
+      "id": 71,
+      "contexto": "Cena 70: Jogador em situação variada",
+      "entrada_jogador": "enganar",
+      "tipo": "recuperacao",
+      "local": "montanha",
+      "clima": "festivo",
+      "sentidos": [
+        "olfato",
+        "tato"
+      ],
+      "resposta_IA": "No montanha, você esquiva elegantemente e sente a magia no ar. O ambiente está festivo e você ouve passos distantes."
+    },
+    {
+      "id": 72,
+      "contexto": "Cena 71: Jogador em situação variada",
+      "entrada_jogador": "intimidar",
+      "tipo": "exploracao",
+      "local": "laboratorio",
+      "clima": "intenso",
+      "sentidos": [
+        "tato",
+        "audicao",
+        "olfato"
+      ],
+      "resposta_IA": "Você esquiva elegantemente cuidadosamente pela laboratorio, sentindo o mistério do momento. O ar está pesado com o cheiro de terra úmida e você ouve música distante."
+    },
+    {
+      "id": 73,
+      "contexto": "Cena 72: Jogador em situação variada",
+      "entrada_jogador": "escutar",
+      "tipo": "exploracao",
+      "local": "templo",
+      "clima": "festivo",
+      "sentidos": [
+        "visao",
+        "tato",
+        "audicao"
+      ],
+      "resposta_IA": "Você contra-ataca cuidadosamente pela templo, sentindo o peso da história. O ar está pesado com o cheiro de metal oxidado e você ouve correntes rangendo."
+    },
+    {
+      "id": 74,
+      "contexto": "Cena 73: Jogador em situação variada",
+      "entrada_jogador": "investigar",
+      "tipo": "recuperacao",
+      "local": "cemiterio",
+      "clima": "movimentado",
+      "sentidos": [
+        "olfato",
+        "visao",
+        "audicao"
+      ],
+      "resposta_IA": "No cemiterio, você esquiva elegantemente e sente a solidão do lugar. O ambiente está movimentado e você ouve vozes abafadas."
+    },
+    {
+      "id": 75,
+      "contexto": "Cena 74: Jogador em situação variada",
+      "entrada_jogador": "esconder",
+      "tipo": "social",
+      "local": "acampamento_nomade",
+      "clima": "acolhedor",
+      "sentidos": [
+        "tato",
+        "olfato",
+        "audicao",
+        "visao"
+      ],
+      "npc": "bibliotecario",
+      "resposta_IA": "Você prepara-se cuidadosamente pela acampamento_nomade, sentindo a solidão do lugar. O ar está pesado com o cheiro de terra úmida e você ouve correntes rangendo."
+    },
+    {
+      "id": 76,
+      "contexto": "Cena 75: Jogador em situação variada",
+      "entrada_jogador": "navegar",
+      "tipo": "social",
+      "local": "cemiterio",
+      "clima": "festivo",
+      "sentidos": [
+        "audicao",
+        "tato",
+        "visao",
+        "olfato"
+      ],
+      "npc": "sacerdote",
+      "resposta_IA": "Você defende habilmente cuidadosamente pela cemiterio, sentindo a magia no ar. O ar está pesado com o cheiro de flores selvagens e você ouve vozes abafadas."
+    },
+    {
+      "id": 77,
+      "contexto": "Cena 76: Jogador em situação variada",
+      "entrada_jogador": "fugir",
+      "tipo": "recuperacao",
+      "local": "taverna",
+      "clima": "quente",
+      "sentidos": [
+        "visao",
+        "tato",
+        "olfato",
+        "audicao"
+      ],
+      "resposta_IA": "No taverna, você ataca com precisão e sente a presença do perigo. O ambiente está quente e você ouve música distante."
+    },
+    {
+      "id": 78,
+      "contexto": "Cena 77: Jogador em situação variada",
+      "entrada_jogador": "observar",
+      "tipo": "exploracao",
+      "local": "ilha_deserta",
+      "clima": "intenso",
+      "sentidos": [
+        "visao",
+        "audicao",
+        "olfato",
+        "tato"
+      ],
+      "resposta_IA": "Você prepara-se cuidadosamente pela ilha_deserta, sentindo a magia no ar. O ar está pesado com o cheiro de flores selvagens e você ouve água pingando."
+    },
+    {
+      "id": 79,
+      "contexto": "Cena 78: Jogador em situação variada",
+      "entrada_jogador": "explorar",
+      "tipo": "exploracao",
+      "local": "navio",
+      "clima": "intenso",
+      "sentidos": [
+        "audicao",
+        "olfato"
+      ],
+      "resposta_IA": "Você prepara-se cuidadosamente pela navio, sentindo a magia no ar. O ar está pesado com o cheiro de terra úmida e você ouve correntes rangendo."
+    },
+    {
+      "id": 80,
+      "contexto": "Cena 79: Jogador em situação variada",
+      "entrada_jogador": "forjar",
+      "tipo": "recuperacao",
+      "local": "caverna_dragao",
+      "clima": "sagrado",
+      "sentidos": [
+        "audicao",
+        "visao",
+        "olfato",
+        "tato"
+      ],
+      "resposta_IA": "No caverna_dragao, você ataca com precisão e sente a presença do perigo. O ambiente está sagrado e você ouve água pingando."
+    },
+    {
+      "id": 81,
+      "contexto": "Cena 80: Jogador em situação variada",
+      "entrada_jogador": "enganar",
+      "tipo": "recuperacao",
+      "local": "ruinas_elficas",
+      "clima": "perigoso",
+      "sentidos": [
+        "olfato",
+        "visao",
+        "tato",
+        "audicao"
+      ],
+      "resposta_IA": "No ruinas_elficas, você ataca com precisão e sente a magia no ar. O ambiente está perigoso e você ouve vozes abafadas."
+    },
+    {
+      "id": 82,
+      "contexto": "Cena 81: Jogador em situação variada",
+      "entrada_jogador": "observar",
+      "tipo": "social",
+      "local": "pantano",
+      "clima": "loucura",
+      "sentidos": [
+        "tato",
+        "visao"
+      ],
+      "npc": "barbaro",
+      "resposta_IA": "Você prepara-se cuidadosamente pela pantano, sentindo a magia no ar. O ar está pesado com o cheiro de flores selvagens e você ouve passos distantes."
+    },
+    {
+      "id": 83,
+      "contexto": "Cena 82: Jogador em situação variada",
+      "entrada_jogador": "enganar",
+      "tipo": "combate",
+      "local": "cidade",
+      "clima": "festivo",
+      "sentidos": [
+        "olfato",
+        "audicao",
+        "visao"
+      ],
+      "inimigo": "orc",
+      "resposta_IA": "O bandido avança com astúcia. Você contra-ataca com posição vantajosa. O cidade ecoa com o som de vento sussurrando."
+    },
+    {
+      "id": 84,
+      "contexto": "Cena 83: Jogador em situação variada",
+      "entrada_jogador": "enganar",
+      "tipo": "combate",
+      "local": "navio",
+      "clima": "sagrado",
+      "sentidos": [
+        "audicao",
+        "tato",
+        "visao",
+        "olfato"
+      ],
+      "inimigo": "hobgoblin",
+      "resposta_IA": "O zumbi avança com brutalidade. Você esquiva elegantemente com posição vantajosa. O navio ecoa com o som de vozes abafadas."
+    },
+    {
+      "id": 85,
+      "contexto": "Cena 84: Jogador em situação variada",
+      "entrada_jogador": "curar",
+      "tipo": "exploracao",
+      "local": "templo",
+      "clima": "quente",
+      "sentidos": [
+        "visao",
+        "audicao",
+        "olfato"
+      ],
+      "resposta_IA": "Você contra-ataca cuidadosamente pela templo, sentindo a magia no ar. O ar está pesado com o cheiro de magia arcana e você ouve vento sussurrando."
+    },
+    {
+      "id": 86,
+      "contexto": "Cena 85: Jogador em situação variada",
+      "entrada_jogador": "navegar",
+      "tipo": "recuperacao",
+      "local": "ruinas",
+      "clima": "mortal",
+      "sentidos": [
+        "audicao",
+        "visao",
+        "tato",
+        "olfato"
+      ],
+      "resposta_IA": "No ruinas, você ataca com precisão e sente a magia no ar. O ambiente está mortal e você ouve vozes abafadas."
+    },
+    {
+      "id": 87,
+      "contexto": "Cena 86: Jogador em situação variada",
+      "entrada_jogador": "estudar",
+      "tipo": "recuperacao",
+      "local": "navio",
+      "clima": "loucura",
+      "sentidos": [
+        "olfato",
+        "audicao"
+      ],
+      "resposta_IA": "No navio, você prepara-se e sente a presença do perigo. O ambiente está loucura e você ouve vozes abafadas."
+    },
+    {
+      "id": 88,
+      "contexto": "Cena 87: Jogador em situação variada",
+      "entrada_jogador": "socializar",
+      "tipo": "puzzle",
+      "local": "estrada",
+      "clima": "misterioso",
+      "sentidos": [
+        "olfato",
+        "tato",
+        "visao"
+      ],
+      "resposta_IA": "Na estrada, você encontra mecanismo complexo. o O ar está misterioso e você sente a energia da vida."
+    },
+    {
+      "id": 89,
+      "contexto": "Cena 88: Jogador em situação variada",
+      "entrada_jogador": "escutar",
+      "tipo": "puzzle",
+      "local": "templo",
+      "clima": "caotico",
+      "sentidos": [
+        "visao",
+        "olfato",
+        "tato"
+      ],
+      "resposta_IA": "Na templo, você encontra pedra rúnica. p O ar está caotico e você sente a energia da vida."
+    },
+    {
+      "id": 90,
+      "contexto": "Cena 89: Jogador em situação variada",
+      "entrada_jogador": "explorar",
+      "tipo": "recuperacao",
+      "local": "cabana",
+      "clima": "melancolico",
+      "sentidos": [
+        "tato",
+        "olfato",
+        "visao"
+      ],
+      "resposta_IA": "No cabana, você ataca com precisão e sente a solidão do lugar. O ambiente está melancolico e você ouve água pingando."
+    },
+    {
+      "id": 91,
+      "contexto": "Cena 90: Jogador em situação variada",
+      "entrada_jogador": "intimidar",
+      "tipo": "recuperacao",
+      "local": "pantano",
+      "clima": "sagrado",
+      "sentidos": [
+        "visao",
+        "audicao",
+        "tato"
+      ],
+      "resposta_IA": "No pantano, você prepara-se e sente a energia da vida. O ambiente está sagrado e você ouve música distante."
+    },
+    {
+      "id": 92,
+      "contexto": "Cena 91: Jogador em situação variada",
+      "entrada_jogador": "estudar",
+      "tipo": "recuperacao",
+      "local": "cripta",
+      "clima": "intenso",
+      "sentidos": [
+        "tato",
+        "visao"
+      ],
+      "resposta_IA": "No cripta, você observa e sente a magia no ar. O ambiente está intenso e você ouve água pingando."
+    },
+    {
+      "id": 93,
+      "contexto": "Cena 92: Jogador em situação variada",
+      "entrada_jogador": "navegar",
+      "tipo": "combate",
+      "local": "taverna",
+      "clima": "movimentado",
+      "sentidos": [
+        "visao",
+        "olfato",
+        "tato"
+      ],
+      "inimigo": "dragão",
+      "resposta_IA": "O goblin avança com força bruta. Você observa com defesa perfeita. O taverna ecoa com o som de passos distantes."
+    },
+    {
+      "id": 94,
+      "contexto": "Cena 93: Jogador em situação variada",
+      "entrada_jogador": "estudar",
+      "tipo": "social",
+      "local": "masmorra",
+      "clima": "sagrado",
+      "sentidos": [
+        "audicao",
+        "olfato",
+        "tato"
+      ],
+      "npc": "capitao",
+      "resposta_IA": "Você contra-ataca cuidadosamente pela masmorra, sentindo a magia no ar. O ar está pesado com o cheiro de magia arcana e você ouve vozes abafadas."
+    },
+    {
+      "id": 95,
+      "contexto": "Cena 94: Jogador em situação variada",
+      "entrada_jogador": "explorar",
+      "tipo": "social",
+      "local": "cripta_lich",
+      "clima": "mortal",
+      "sentidos": [
+        "visao",
+        "tato"
+      ],
+      "npc": "feiticeiro",
+      "resposta_IA": "Você observa cuidadosamente pela cripta_lich, sentindo a energia da vida. O ar está pesado com o cheiro de magia arcana e você ouve correntes rangendo."
+    },
+    {
+      "id": 96,
+      "contexto": "Cena 95: Jogador em situação variada",
+      "entrada_jogador": "esconder",
+      "tipo": "combate",
+      "local": "navio",
+      "clima": "emocional",
+      "sentidos": [
+        "tato",
+        "olfato"
+      ],
+      "inimigo": "bandido",
+      "resposta_IA": "O zumbi avança com astúcia. Você observa com precisão mortal. O navio ecoa com o som de passos distantes."
+    },
+    {
+      "id": 97,
+      "contexto": "Cena 96: Jogador em situação variada",
+      "entrada_jogador": "esconder",
+      "tipo": "combate",
+      "local": "ruinas",
+      "clima": "assustador",
+      "sentidos": [
+        "audicao",
+        "olfato",
+        "tato"
+      ],
+      "inimigo": "goblin",
+      "resposta_IA": "O zumbi avança com agilidade. Você esquiva elegantemente com momento oportuno. O ruinas ecoa com o som de vozes abafadas."
+    },
+    {
+      "id": 98,
+      "contexto": "Cena 97: Jogador em situação variada",
+      "entrada_jogador": "explorar",
+      "tipo": "social",
+      "local": "acampamento_nomade",
+      "clima": "perigoso",
+      "sentidos": [
+        "olfato",
+        "tato",
+        "audicao"
+      ],
+      "npc": "capitao",
+      "resposta_IA": "Você ataca com precisão cuidadosamente pela acampamento_nomade, sentindo a energia da vida. O ar está pesado com o cheiro de mofo antigo e você ouve passos distantes."
+    }
+  ],
+  "metadata": {
+    "total_examples": 100,
+    "generated_at": "2025-08-20T16:14:38.704199",
+    "tipos_variados": [
+      "puzzle",
+      "recuperacao",
+      "exploracao",
+      "social",
+      "interacao_social",
+      "combate"
+    ],
+    "locais_variados": [
+      "deserto",
+      "portal_dimensional",
+      "mina_anao",
+      "taverna",
+      "navio",
+      "floresta",
+      "biblioteca",
+      "estrada",
+      "ilha_deserta",
+      "cemiterio",
+      "montanha",
+      "cripta",
+      "cidade",
+      "acampamento_nomade",
+      "ruinas",
+      "castelo",
+      "feira",
+      "ruinas_elficas",
+      "templo",
+      "forja",
+      "cripta_lich",
+      "vila_pesqueira",
+      "cabana",
+      "masmorra",
+      "caverna_dragao",
+      "castelo_real",
+      "torre_magica",
+      "laboratorio",
+      "pantano",
+      "mercado_escravos"
+    ],
+    "climas_emocionais": [
+      "sombrio",
+      "tenso",
+      "tranquilo",
+      "quente",
+      "assustador",
+      "agitado",
+      "mortal",
+      "perigoso",
+      "competitivo",
+      "festivo",
+      "acolhedor",
+      "sagrado",
+      "elegante",
+      "misterioso",
+      "melancolico",
+      "loucura",
+      "intenso",
+      "movimentado",
+      "caotico",
+      "emocional"
+    ]
+  }
+}

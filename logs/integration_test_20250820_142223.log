@@ -1,0 +1,199 @@
+2025-08-20 14:22:23,104 - main - INFO - Iniciando teste de integração completo
+2025-08-20 14:22:23,104 - main - INFO - 
+==================== Estrutura de Arquivos ====================
+2025-08-20 14:22:23,104 - test_structure - INFO - === TESTANDO ESTRUTURA DE ARQUIVOS ===
+2025-08-20 14:22:23,105 - test_structure - INFO - ✅ src/__init__.py
+2025-08-20 14:22:23,105 - test_structure - INFO - ✅ src/character/__init__.py
+2025-08-20 14:22:23,105 - test_structure - INFO - ✅ src/character/manager.py
+2025-08-20 14:22:23,105 - test_structure - INFO - ✅ src/character/models.py
+2025-08-20 14:22:23,106 - test_structure - INFO - ✅ src/aurora/__init__.py
+2025-08-20 14:22:23,107 - test_structure - INFO - ✅ src/aurora/integrator.py
+2025-08-20 14:22:23,107 - test_structure - INFO - ✅ src/aurora/models.py
+2025-08-20 14:22:23,107 - test_structure - INFO - ✅ src/ui/__init__.py
+2025-08-20 14:22:23,107 - test_structure - INFO - ✅ src/ui/main_app.py
+2025-08-20 14:22:23,107 - test_structure - INFO - ✅ src/ui/screens.py
+2025-08-20 14:22:23,107 - test_structure - INFO - ✅ src/ui/widgets.py
+2025-08-20 14:22:23,107 - test_structure - INFO - ✅ rpgia.css
+2025-08-20 14:22:23,107 - test_structure - INFO - ✅ run_ui.py
+2025-08-20 14:22:23,108 - test_structure - INFO - ✅ requirements.txt
+2025-08-20 14:22:23,108 - main - INFO - 
+==================== Dependências ====================
+2025-08-20 14:22:23,108 - test_dependencies - INFO - === TESTANDO DEPENDÊNCIAS ===
+2025-08-20 14:22:23,249 - test_dependencies - INFO - ✅ textual
+2025-08-20 14:22:23,249 - test_dependencies - INFO - ✅ rich
+2025-08-20 14:22:23,258 - test_dependencies - INFO - ✅ click
+2025-08-20 14:22:23,274 - test_dependencies - INFO - ✅ loguru
+2025-08-20 14:22:23,276 - test_dependencies - INFO - ✅ tabulate
+2025-08-20 14:22:23,276 - main - INFO - 
+==================== Importações de Módulos ====================
+2025-08-20 14:22:23,277 - test_imports - INFO - === TESTANDO IMPORTAÇÕES DE MÓDULOS ===
+2025-08-20 14:22:23,277 - test_imports - INFO - Testando importação: character
+2025-08-20 14:22:23,277 - test_imports - ERROR - ❌ character - ERRO: No module named 'character'
+2025-08-20 14:22:23,278 - test_imports - INFO - Testando importação: character.manager
+2025-08-20 14:22:23,278 - test_imports - ERROR - ❌ character.manager - ERRO: No module named 'character'
+2025-08-20 14:22:23,278 - test_imports - INFO - Testando importação: character.models
+2025-08-20 14:22:23,278 - test_imports - ERROR - ❌ character.models - ERRO: No module named 'character'
+2025-08-20 14:22:23,279 - test_imports - INFO - Testando importação: aurora
+2025-08-20 14:22:23,279 - test_imports - ERROR - ❌ aurora - ERRO: No module named 'aurora'
+2025-08-20 14:22:23,279 - test_imports - INFO - Testando importação: aurora.integrator
+2025-08-20 14:22:23,280 - test_imports - ERROR - ❌ aurora.integrator - ERRO: No module named 'aurora'
+2025-08-20 14:22:23,280 - test_imports - INFO - Testando importação: aurora.models
+2025-08-20 14:22:23,280 - test_imports - ERROR - ❌ aurora.models - ERRO: No module named 'aurora'
+2025-08-20 14:22:23,280 - test_imports - INFO - Testando importação: ui
+2025-08-20 14:22:23,281 - test_imports - ERROR - ❌ ui - ERRO: No module named 'ui'
+2025-08-20 14:22:23,281 - test_imports - INFO - Testando importação: ui.main_app
+2025-08-20 14:22:23,281 - test_imports - ERROR - ❌ ui.main_app - ERRO: No module named 'ui'
+2025-08-20 14:22:23,281 - test_imports - INFO - Testando importação: ui.screens
+2025-08-20 14:22:23,282 - test_imports - ERROR - ❌ ui.screens - ERRO: No module named 'ui'
+2025-08-20 14:22:23,282 - test_imports - INFO - Testando importação: ui.widgets
+2025-08-20 14:22:23,282 - test_imports - ERROR - ❌ ui.widgets - ERRO: No module named 'ui'
+2025-08-20 14:22:23,282 - main - INFO - 
+==================== Sistema de Personagens ====================
+2025-08-20 14:22:23,282 - test_characters - INFO - === TESTANDO SISTEMA DE PERSONAGENS ===
+2025-08-20 14:22:23,283 - test_characters - ERROR - ❌ Sistema de personagens - ERRO: No module named 'character'
+2025-08-20 14:22:23,283 - main - INFO - 
+==================== Integração Aurora ====================
+2025-08-20 14:22:23,283 - test_aurora - INFO - === TESTANDO INTEGRAÇÃO AURORA BUILDER ===
+2025-08-20 14:22:23,284 - test_aurora - ERROR - ❌ Integração Aurora - ERRO: No module named 'aurora'
+2025-08-20 14:22:23,284 - main - INFO - 
+==================== Arquivo CSS ====================
+2025-08-20 14:22:23,284 - test_css - INFO - === TESTANDO ARQUIVO CSS ===
+2025-08-20 14:22:23,284 - test_css - INFO - ✅ Arquivo rpgia.css encontrado
+2025-08-20 14:22:23,284 - test_css - INFO - ✅ Arquivo CSS lido com sucesso
+2025-08-20 14:22:23,284 - main - INFO - 
+==================== Componentes UI ====================
+2025-08-20 14:22:23,284 - test_ui - INFO - === TESTANDO COMPONENTES DA UI ===
+2025-08-20 14:22:23,285 - test_ui - ERROR - ❌ Componentes UI - ERRO: No module named 'ui'
+2025-08-20 14:22:23,285 - main - INFO - 
+==================== Execução UI ====================
+2025-08-20 14:22:23,285 - test_ui_execution - INFO - === TESTANDO EXECUÇÃO DA UI ===
+2025-08-20 14:22:23,285 - test_ui_execution - ERROR - ❌ Execução UI - ERRO: No module named 'ui'
+2025-08-20 14:22:23,286 - main - INFO - 
+============================================================
+2025-08-20 14:22:23,286 - main - INFO - RELATÓRIO FINAL
+2025-08-20 14:22:23,286 - main - INFO - ============================================================
+2025-08-20 14:22:23,286 - main - ERROR - ❌ ENCONTRADOS 14 ERROS:
+2025-08-20 14:22:23,286 - main - ERROR - 
+1. character:
+2025-08-20 14:22:23,286 - main - ERROR -    Erro: No module named 'character'
+2025-08-20 14:22:23,286 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'character'
+
+2025-08-20 14:22:23,286 - main - ERROR - 
+2. character.manager:
+2025-08-20 14:22:23,286 - main - ERROR -    Erro: No module named 'character'
+2025-08-20 14:22:23,286 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'character'
+
+2025-08-20 14:22:23,287 - main - ERROR - 
+3. character.models:
+2025-08-20 14:22:23,287 - main - ERROR -    Erro: No module named 'character'
+2025-08-20 14:22:23,287 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'character'
+
+2025-08-20 14:22:23,287 - main - ERROR - 
+4. aurora:
+2025-08-20 14:22:23,287 - main - ERROR -    Erro: No module named 'aurora'
+2025-08-20 14:22:23,287 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'aurora'
+
+2025-08-20 14:22:23,287 - main - ERROR - 
+5. aurora.integrator:
+2025-08-20 14:22:23,287 - main - ERROR -    Erro: No module named 'aurora'
+2025-08-20 14:22:23,287 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'aurora'
+
+2025-08-20 14:22:23,287 - main - ERROR - 
+6. aurora.models:
+2025-08-20 14:22:23,287 - main - ERROR -    Erro: No module named 'aurora'
+2025-08-20 14:22:23,287 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'aurora'
+
+2025-08-20 14:22:23,287 - main - ERROR - 
+7. ui:
+2025-08-20 14:22:23,288 - main - ERROR -    Erro: No module named 'ui'
+2025-08-20 14:22:23,288 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'ui'
+
+2025-08-20 14:22:23,288 - main - ERROR - 
+8. ui.main_app:
+2025-08-20 14:22:23,288 - main - ERROR -    Erro: No module named 'ui'
+2025-08-20 14:22:23,288 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'ui'
+
+2025-08-20 14:22:23,288 - main - ERROR - 
+9. ui.screens:
+2025-08-20 14:22:23,288 - main - ERROR -    Erro: No module named 'ui'
+2025-08-20 14:22:23,288 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'ui'
+
+2025-08-20 14:22:23,289 - main - ERROR - 
+10. ui.widgets:
+2025-08-20 14:22:23,289 - main - ERROR -    Erro: No module named 'ui'
+2025-08-20 14:22:23,289 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'ui'
+
+2025-08-20 14:22:23,289 - main - ERROR - 
+11. character_system:
+2025-08-20 14:22:23,289 - main - ERROR -    Erro: No module named 'character'
+2025-08-20 14:22:23,289 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 75, in test_character_system
+    from character import CharacterManager, Character
+ModuleNotFoundError: No module named 'character'
+
+2025-08-20 14:22:23,289 - main - ERROR - 
+12. aurora_integration:
+2025-08-20 14:22:23,289 - main - ERROR -    Erro: No module named 'aurora'
+2025-08-20 14:22:23,289 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 112, in test_aurora_integration
+    from aurora import AuroraIntegrator
+ModuleNotFoundError: No module named 'aurora'
+
+2025-08-20 14:22:23,289 - main - ERROR - 
+13. ui_components:
+2025-08-20 14:22:23,289 - main - ERROR -    Erro: No module named 'ui'
+2025-08-20 14:22:23,289 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 145, in test_ui_components
+    from ui.widgets import CharacterPanel, InventoryPanel, ChatPanel, CombatPanel
+ModuleNotFoundError: No module named 'ui'
+
+2025-08-20 14:22:23,290 - main - ERROR - 
+14. ui_execution:
+2025-08-20 14:22:23,290 - main - ERROR -    Erro: No module named 'ui'
+2025-08-20 14:22:23,290 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 298, in run_ui_test
+    from ui.main_app import RPGIAApp, run_rpgia_ui
+ModuleNotFoundError: No module named 'ui'
+
+2025-08-20 14:22:23,290 - main - INFO - 
+Log completo salvo em: logs\integration_test_20250820_142223.log

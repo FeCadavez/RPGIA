@@ -1,0 +1,141 @@
+RESUMO DE ERROS - RPGIA INTEGRATION TEST
+==================================================
+
+Total de erros encontrados: 14
+
+1. character
+   Erro: No module named 'character'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'character'
+
+----------------------------------------
+2. character.manager
+   Erro: No module named 'character'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'character'
+
+----------------------------------------
+3. character.models
+   Erro: No module named 'character'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'character'
+
+----------------------------------------
+4. aurora
+   Erro: No module named 'aurora'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'aurora'
+
+----------------------------------------
+5. aurora.integrator
+   Erro: No module named 'aurora'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'aurora'
+
+----------------------------------------
+6. aurora.models
+   Erro: No module named 'aurora'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'aurora'
+
+----------------------------------------
+7. ui
+   Erro: No module named 'ui'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'ui'
+
+----------------------------------------
+8. ui.main_app
+   Erro: No module named 'ui'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'ui'
+
+----------------------------------------
+9. ui.screens
+   Erro: No module named 'ui'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'ui'
+
+----------------------------------------
+10. ui.widgets
+   Erro: No module named 'ui'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 58, in test_module_imports
+    __import__(module_name)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'ui'
+
+----------------------------------------
+11. character_system
+   Erro: No module named 'character'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 75, in test_character_system
+    from character import CharacterManager, Character
+ModuleNotFoundError: No module named 'character'
+
+----------------------------------------
+12. aurora_integration
+   Erro: No module named 'aurora'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 112, in test_aurora_integration
+    from aurora import AuroraIntegrator
+ModuleNotFoundError: No module named 'aurora'
+
+----------------------------------------
+13. ui_components
+   Erro: No module named 'ui'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 145, in test_ui_components
+    from ui.widgets import CharacterPanel, InventoryPanel, ChatPanel, CombatPanel
+ModuleNotFoundError: No module named 'ui'
+
+----------------------------------------
+14. ui_execution
+   Erro: No module named 'ui'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 298, in run_ui_test
+    from ui.main_app import RPGIAApp, run_rpgia_ui
+ModuleNotFoundError: No module named 'ui'
+
+----------------------------------------

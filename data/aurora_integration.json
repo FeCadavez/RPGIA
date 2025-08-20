@@ -1,0 +1,154 @@
+{
+  "last_sync": "2025-08-20T16:04:28.730254",
+  "processed_files": [
+    "Aurora\\Characters\\Kiara_Lancaster.dnd5e",
+    "Aurora\\Characters\\Lyllya Stonecloud.dnd5e",
+    "Aurora\\Characters\\Lyllya.dnd5e",
+    "Aurora\\Characters\\Lylya_Stonecloud.dnd5e",
+    "Aurora\\Characters\\Nadrin MoonDesire.dnd5e",
+    "Aurora\\Characters\\Nadrin MoonDesire_archer.dnd5e",
+    "Aurora\\Characters\\Nadrin MoonDesire_archer_noblw.dnd5e",
+    "Aurora\\Characters\\The Nameless One.dnd5e"
+  ],
+  "character_mappings": {
+    "f24acbfd-a475-453b-9bdc-07810b8f919b": {
+      "aurora_file": "Aurora\\Characters\\Kiara_Lancaster.dnd5e",
+      "name": "Kiara Lancaster",
+      "last_sync": "2025-08-20T12:45:00.441521"
+    },
+    "9febed4d-4f6c-4995-8b90-142f5a6a55bd": {
+      "aurora_file": "Aurora\\Characters\\Lyllya Stonecloud.dnd5e",
+      "name": "Lyllya Sonecloud",
+      "last_sync": "2025-08-20T12:45:00.452755"
+    },
+    "f3fd5c26-3a65-4e56-bbbf-e72ab8dbec9c": {
+      "aurora_file": "Aurora\\Characters\\Lyllya.dnd5e",
+      "name": "Lyllya",
+      "last_sync": "2025-08-20T12:45:00.457939"
+    },
+    "19c1bb39-f104-44ab-b7c8-f417817d3a37": {
+      "aurora_file": "Aurora\\Characters\\Lylya_Stonecloud.dnd5e",
+      "name": "The Nameless One",
+      "last_sync": "2025-08-20T12:45:00.463437"
+    },
+    "939b9e5a-8849-45e0-a3db-d233ead954ff": {
+      "aurora_file": "Aurora\\Characters\\Nadrin MoonDesire.dnd5e",
+      "name": "Nadrin MoonDesire",
+      "last_sync": "2025-08-20T12:45:00.467380"
+    },
+    "b26555e2-23da-413e-ac06-152d948e516c": {
+      "aurora_file": "Aurora\\Characters\\Nadrin MoonDesire_archer.dnd5e",
+      "name": "Nadrin MoonDesire",
+      "last_sync": "2025-08-20T12:45:00.471689"
+    },
+    "5eb1b804-43eb-4370-bbe8-b8369275592a": {
+      "aurora_file": "Aurora\\Characters\\Nadrin MoonDesire_archer_noblw.dnd5e",
+      "name": "Nadrin MoonDesire",
+      "last_sync": "2025-08-20T12:45:00.476357"
+    },
+    "34a853fe-aab0-4187-8a9f-a43fcc1f8755": {
+      "aurora_file": "Aurora\\Characters\\The Nameless One.dnd5e",
+      "name": "The Nameless One",
+      "last_sync": "2025-08-20T12:45:00.482254"
+    }
+  },
+  "sync_history": [
+    {
+      "timestamp": "2025-08-20T12:40:19.674146",
+      "stats": {
+        "total_files": 8,
+        "processed_files": 0,
+        "new_characters": 0,
+        "updated_characters": 0,
+        "errors": 8,
+        "errors_details": [
+          "Erro ao processar Aurora\\Characters\\Kiara_Lancaster.dnd5e: CharacterCombat.__init__() got an unexpected keyword argument 'initiative_bonus'",
+          "Erro ao processar Aurora\\Characters\\Lyllya Stonecloud.dnd5e: CharacterCombat.__init__() got an unexpected keyword argument 'initiative_bonus'",
+          "Erro ao processar Aurora\\Characters\\Lyllya.dnd5e: CharacterCombat.__init__() got an unexpected keyword argument 'initiative_bonus'",
+          "Erro ao processar Aurora\\Characters\\Lylya_Stonecloud.dnd5e: CharacterCombat.__init__() got an unexpected keyword argument 'initiative_bonus'",
+          "Erro ao processar Aurora\\Characters\\Nadrin MoonDesire.dnd5e: CharacterCombat.__init__() got an unexpected keyword argument 'initiative_bonus'",
+          "Erro ao processar Aurora\\Characters\\Nadrin MoonDesire_archer.dnd5e: CharacterCombat.__init__() got an unexpected keyword argument 'initiative_bonus'",
+          "Erro ao processar Aurora\\Characters\\Nadrin MoonDesire_archer_noblw.dnd5e: CharacterCombat.__init__() got an unexpected keyword argument 'initiative_bonus'",
+          "Erro ao processar Aurora\\Characters\\The Nameless One.dnd5e: CharacterCombat.__init__() got an unexpected keyword argument 'initiative_bonus'"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-20T12:45:00.482259",
+      "stats": {
+        "total_files": 8,
+        "processed_files": 8,
+        "new_characters": 5,
+        "updated_characters": 3,
+        "errors": 0,
+        "errors_details": []
+      }
+    },
+    {
+      "timestamp": "2025-08-20T14:23:51.809723",
+      "stats": {
+        "total_files": 8,
+        "processed_files": 0,
+        "new_characters": 0,
+        "updated_characters": 0,
+        "errors": 0,
+        "errors_details": []
+      }
+    },
+    {
+      "timestamp": "2025-08-20T15:28:27.268871",
+      "stats": {
+        "total_files": 8,
+        "processed_files": 0,
+        "new_characters": 0,
+        "updated_characters": 0,
+        "errors": 0,
+        "errors_details": []
+      }
+    },
+    {
+      "timestamp": "2025-08-20T15:28:44.994758",
+      "stats": {
+        "total_files": 8,
+        "processed_files": 0,
+        "new_characters": 0,
+        "updated_characters": 0,
+        "errors": 0,
+        "errors_details": []
+      }
+    },
+    {
+      "timestamp": "2025-08-20T15:29:50.830397",
+      "stats": {
+        "total_files": 8,
+        "processed_files": 0,
+        "new_characters": 0,
+        "updated_characters": 0,
+        "errors": 0,
+        "errors_details": []
+      }
+    },
+    {
+      "timestamp": "2025-08-20T16:02:36.735961",
+      "stats": {
+        "total_files": 8,
+        "processed_files": 0,
+        "new_characters": 0,
+        "updated_characters": 0,
+        "errors": 0,
+        "errors_details": []
+      }
+    },
+    {
+      "timestamp": "2025-08-20T16:04:28.730259",
+      "stats": {
+        "total_files": 8,
+        "processed_files": 0,
+        "new_characters": 0,
+        "updated_characters": 0,
+        "errors": 0,
+        "errors_details": []
+      }
+    }
+  ]
+}

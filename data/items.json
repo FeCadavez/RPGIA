@@ -1,0 +1,29 @@
+[
+  {
+    "id": "item_001",
+    "name": "Espada Curta",
+    "type": "weapon",
+    "rarity": "common",
+    "description": "Uma espada curta bem equilibrada, perfeita para combate corpo a corpo.",
+    "weight": 2.0,
+    "value": 10
+  },
+  {
+    "id": "item_002",
+    "name": "Armadura de Couro",
+    "type": "armor",
+    "rarity": "common",
+    "description": "Armadura leve feita de couro tratado, oferece proteção básica sem comprometer a mobilidade.",
+    "weight": 5.0,
+    "value": 15
+  },
+  {
+    "id": "item_003",
+    "name": "Poção de Cura Menor",
+    "type": "consumable",
+    "rarity": "common",
+    "description": "Uma poção vermelha que restaura uma pequena quantidade de pontos de vida.",
+    "weight": 0.5,
+    "value": 25
+  }
+]

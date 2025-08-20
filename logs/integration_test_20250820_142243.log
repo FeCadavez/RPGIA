@@ -1,0 +1,181 @@
+2025-08-20 14:22:43,046 - main - INFO - Iniciando teste de integração completo
+2025-08-20 14:22:43,046 - main - INFO - 
+==================== Estrutura de Arquivos ====================
+2025-08-20 14:22:43,047 - test_structure - INFO - === TESTANDO ESTRUTURA DE ARQUIVOS ===
+2025-08-20 14:22:43,047 - test_structure - INFO - ✅ src/__init__.py
+2025-08-20 14:22:43,047 - test_structure - INFO - ✅ src/character/__init__.py
+2025-08-20 14:22:43,047 - test_structure - INFO - ✅ src/character/manager.py
+2025-08-20 14:22:43,047 - test_structure - INFO - ✅ src/character/models.py
+2025-08-20 14:22:43,047 - test_structure - INFO - ✅ src/aurora/__init__.py
+2025-08-20 14:22:43,048 - test_structure - INFO - ✅ src/aurora/integrator.py
+2025-08-20 14:22:43,048 - test_structure - INFO - ✅ src/aurora/models.py
+2025-08-20 14:22:43,048 - test_structure - INFO - ✅ src/ui/__init__.py
+2025-08-20 14:22:43,048 - test_structure - INFO - ✅ src/ui/main_app.py
+2025-08-20 14:22:43,048 - test_structure - INFO - ✅ src/ui/screens.py
+2025-08-20 14:22:43,048 - test_structure - INFO - ✅ src/ui/widgets.py
+2025-08-20 14:22:43,049 - test_structure - INFO - ✅ rpgia.css
+2025-08-20 14:22:43,049 - test_structure - INFO - ✅ run_ui.py
+2025-08-20 14:22:43,049 - test_structure - INFO - ✅ requirements.txt
+2025-08-20 14:22:43,049 - main - INFO - 
+==================== Dependências ====================
+2025-08-20 14:22:43,049 - test_dependencies - INFO - === TESTANDO DEPENDÊNCIAS ===
+2025-08-20 14:22:43,181 - test_dependencies - INFO - ✅ textual
+2025-08-20 14:22:43,181 - test_dependencies - INFO - ✅ rich
+2025-08-20 14:22:43,190 - test_dependencies - INFO - ✅ click
+2025-08-20 14:22:43,206 - test_dependencies - INFO - ✅ loguru
+2025-08-20 14:22:43,209 - test_dependencies - INFO - ✅ tabulate
+2025-08-20 14:22:43,209 - main - INFO - 
+==================== Importações de Módulos ====================
+2025-08-20 14:22:43,209 - test_imports - INFO - === TESTANDO IMPORTAÇÕES DE MÓDULOS ===
+2025-08-20 14:22:43,209 - test_imports - INFO - Testando importação: character
+2025-08-20 14:22:43,212 - test_imports - INFO - ✅ character - OK
+2025-08-20 14:22:43,212 - test_imports - INFO - Testando importação: character.manager
+2025-08-20 14:22:43,212 - test_imports - INFO - ✅ character.manager - OK
+2025-08-20 14:22:43,212 - test_imports - INFO - Testando importação: character.models
+2025-08-20 14:22:43,213 - test_imports - INFO - ✅ character.models - OK
+2025-08-20 14:22:43,213 - test_imports - INFO - Testando importação: aurora
+2025-08-20 14:22:43,220 - test_imports - INFO - ✅ aurora - OK
+2025-08-20 14:22:43,220 - test_imports - INFO - Testando importação: aurora.integrator
+2025-08-20 14:22:43,220 - test_imports - INFO - ✅ aurora.integrator - OK
+2025-08-20 14:22:43,220 - test_imports - INFO - Testando importação: aurora.models
+2025-08-20 14:22:43,220 - test_imports - INFO - ✅ aurora.models - OK
+2025-08-20 14:22:43,220 - test_imports - INFO - Testando importação: ui
+2025-08-20 14:22:43,263 - test_imports - INFO - ✅ ui - OK
+2025-08-20 14:22:43,263 - test_imports - INFO - Testando importação: ui.main_app
+2025-08-20 14:22:43,263 - test_imports - INFO - ✅ ui.main_app - OK
+2025-08-20 14:22:43,263 - test_imports - INFO - Testando importação: ui.screens
+2025-08-20 14:22:43,264 - test_imports - INFO - ✅ ui.screens - OK
+2025-08-20 14:22:43,264 - test_imports - INFO - Testando importação: ui.widgets
+2025-08-20 14:22:43,264 - test_imports - INFO - ✅ ui.widgets - OK
+2025-08-20 14:22:43,264 - main - INFO - 
+==================== Sistema de Personagens ====================
+2025-08-20 14:22:43,264 - test_characters - INFO - === TESTANDO SISTEMA DE PERSONAGENS ===
+2025-08-20 14:22:43,264 - test_characters - INFO - Testando criação de personagem...
+2025-08-20 14:22:43,265 - test_characters - INFO - Testando carregamento de personagens...
+2025-08-20 14:22:43,265 - test_characters - ERROR - ❌ Sistema de personagens - ERRO: 'CharacterManager' object has no attribute 'load_characters'
+2025-08-20 14:22:43,266 - main - INFO - 
+==================== Integração Aurora ====================
+2025-08-20 14:22:43,266 - test_aurora - INFO - === TESTANDO INTEGRAÇÃO AURORA BUILDER ===
+2025-08-20 14:22:43,266 - test_aurora - INFO - Testando integrador Aurora...
+2025-08-20 14:22:43,267 - test_aurora - INFO - Testando carregamento de dados Aurora...
+2025-08-20 14:22:43,267 - test_aurora - ERROR - ❌ Integração Aurora - ERRO: 'AuroraIntegrator' object has no attribute 'load_classes'
+2025-08-20 14:22:43,267 - main - INFO - 
+==================== Arquivo CSS ====================
+2025-08-20 14:22:43,267 - test_css - INFO - === TESTANDO ARQUIVO CSS ===
+2025-08-20 14:22:43,267 - test_css - INFO - ✅ Arquivo rpgia.css encontrado
+2025-08-20 14:22:43,268 - test_css - INFO - ✅ Arquivo CSS lido com sucesso
+2025-08-20 14:22:43,268 - main - INFO - 
+==================== Componentes UI ====================
+2025-08-20 14:22:43,268 - test_ui - INFO - === TESTANDO COMPONENTES DA UI ===
+2025-08-20 14:22:43,268 - test_ui - INFO - ✅ Todos os widgets importados com sucesso
+2025-08-20 14:22:43,268 - test_ui - INFO - ✅ Todas as telas importadas com sucesso
+2025-08-20 14:22:43,268 - test_ui - INFO - ✅ Aplicação principal importada com sucesso
+2025-08-20 14:22:43,268 - test_ui - INFO - Testando criação de widgets...
+2025-08-20 14:22:43,271 - test_ui - INFO - ✅ ChatPanel criado com sucesso
+2025-08-20 14:22:43,271 - test_ui - INFO - ✅ CombatPanel criado com sucesso
+2025-08-20 14:22:43,271 - main - INFO - 
+==================== Execução UI ====================
+2025-08-20 14:22:43,271 - test_ui_execution - INFO - === TESTANDO EXECUÇÃO DA UI ===
+2025-08-20 14:22:43,271 - test_ui_execution - INFO - ✅ Aplicação principal importada
+2025-08-20 14:22:43,278 - test_ui_execution - INFO - ✅ Aplicação criada com sucesso
+2025-08-20 14:22:43,278 - test_ui_execution - INFO -   - Título: RPGIA - Solo RPG System
+2025-08-20 14:22:43,278 - test_ui_execution - INFO -   - CSS Path: C:\Users\Felipe\Documents\projetos\RPGIA\rpgia.css
+2025-08-20 14:22:43,279 - test_ui_execution - INFO - ✅ Arquivo CSS encontrado
+2025-08-20 14:22:43,279 - main - INFO - 
+============================================================
+2025-08-20 14:22:43,279 - main - INFO - RELATÓRIO FINAL
+2025-08-20 14:22:43,279 - main - INFO - ============================================================
+2025-08-20 14:22:43,279 - main - ERROR - ❌ ENCONTRADOS 4 ERROS:
+2025-08-20 14:22:43,279 - main - ERROR - 
+1. character_system:
+2025-08-20 14:22:43,279 - main - ERROR -    Erro: 'CharacterManager' object has no attribute 'load_characters'
+2025-08-20 14:22:43,279 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 88, in test_character_system
+    characters = char_manager.load_characters()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CharacterManager' object has no attribute 'load_characters'. Did you mean: 'get_character'?
+
+2025-08-20 14:22:43,279 - main - ERROR - 
+2. aurora_integration:
+2025-08-20 14:22:43,279 - main - ERROR -    Erro: 'AuroraIntegrator' object has no attribute 'load_classes'
+2025-08-20 14:22:43,279 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 124, in test_aurora_integration
+    classes = integrator.load_classes()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AuroraIntegrator' object has no attribute 'load_classes'
+
+2025-08-20 14:22:43,279 - main - ERROR - 
+3. CharacterPanel:
+2025-08-20 14:22:43,280 - main - ERROR -    Erro: No nodes match <DOMQuery query='#char-name'> on CharacterPanel()
+2025-08-20 14:22:43,280 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 162, in test_ui_components
+    char_panel = CharacterPanel()
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 32, in __init__
+    self.character = character
+    ^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 254, in __set__
+    self._initialize_reactive(obj, self.name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 161, in _initialize_reactive
+    self._check_watchers(obj, name, default)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 305, in _check_watchers
+    invoke_watcher(obj, public_watch_function, old_value, value)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 81, in invoke_watcher
+    watch_result = cast(WatchCallbackNewValueType, watch_function)(value)
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 121, in watch_character
+    self.update_character_display()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 70, in update_character_display
+    self.update_labels_empty()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 109, in update_labels_empty
+    label = self.query_one(label_id)
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\dom.py", line 1260, in query_one
+    return query.only_one() if expect_type is None else query.only_one(expect_type)
+           ~~~~~~~~~~~~~~^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\css\query.py", line 255, in only_one
+    self.first(expect_type) if expect_type is not None else self.first()
+                                                            ~~~~~~~~~~^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\css\query.py", line 226, in first
+    raise NoMatches(f"No nodes match {self!r} on {self.node!r}")
+textual.css.query.NoMatches: No nodes match <DOMQuery query='#char-name'> on CharacterPanel()
+
+2025-08-20 14:22:43,280 - main - ERROR - 
+4. InventoryPanel:
+2025-08-20 14:22:43,280 - main - ERROR -    Erro: No nodes match <DOMQuery query='#equipped-table'> on InventoryPanel()
+2025-08-20 14:22:43,280 - main - ERROR -    Traceback: Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 169, in test_ui_components
+    inv_panel = InventoryPanel()
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 133, in __init__
+    self.character = character
+    ^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 254, in __set__
+    self._initialize_reactive(obj, self.name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 161, in _initialize_reactive
+    self._check_watchers(obj, name, default)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 305, in _check_watchers
+    invoke_watcher(obj, public_watch_function, old_value, value)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 81, in invoke_watcher
+    watch_result = cast(WatchCallbackNewValueType, watch_function)(value)
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 210, in watch_character
+    self.update_inventory_display()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 165, in update_inventory_display
+    equipped_table = self.query_one("#equipped-table")
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\dom.py", line 1260, in query_one
+    return query.only_one() if expect_type is None else query.only_one(expect_type)
+           ~~~~~~~~~~~~~~^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\css\query.py", line 255, in only_one
+    self.first(expect_type) if expect_type is not None else self.first()
+                                                            ~~~~~~~~~~^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\css\query.py", line 226, in first
+    raise NoMatches(f"No nodes match {self!r} on {self.node!r}")
+textual.css.query.NoMatches: No nodes match <DOMQuery query='#equipped-table'> on InventoryPanel()
+
+2025-08-20 14:22:43,280 - main - INFO - 
+Log completo salvo em: logs\integration_test_20250820_142243.log

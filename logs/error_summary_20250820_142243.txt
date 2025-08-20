@@ -1,0 +1,100 @@
+RESUMO DE ERROS - RPGIA INTEGRATION TEST
+==================================================
+
+Total de erros encontrados: 4
+
+1. character_system
+   Erro: 'CharacterManager' object has no attribute 'load_characters'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 88, in test_character_system
+    characters = char_manager.load_characters()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CharacterManager' object has no attribute 'load_characters'. Did you mean: 'get_character'?
+
+----------------------------------------
+2. aurora_integration
+   Erro: 'AuroraIntegrator' object has no attribute 'load_classes'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 124, in test_aurora_integration
+    classes = integrator.load_classes()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AuroraIntegrator' object has no attribute 'load_classes'
+
+----------------------------------------
+3. CharacterPanel
+   Erro: No nodes match <DOMQuery query='#char-name'> on CharacterPanel()
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 162, in test_ui_components
+    char_panel = CharacterPanel()
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 32, in __init__
+    self.character = character
+    ^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 254, in __set__
+    self._initialize_reactive(obj, self.name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 161, in _initialize_reactive
+    self._check_watchers(obj, name, default)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 305, in _check_watchers
+    invoke_watcher(obj, public_watch_function, old_value, value)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 81, in invoke_watcher
+    watch_result = cast(WatchCallbackNewValueType, watch_function)(value)
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 121, in watch_character
+    self.update_character_display()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 70, in update_character_display
+    self.update_labels_empty()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 109, in update_labels_empty
+    label = self.query_one(label_id)
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\dom.py", line 1260, in query_one
+    return query.only_one() if expect_type is None else query.only_one(expect_type)
+           ~~~~~~~~~~~~~~^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\css\query.py", line 255, in only_one
+    self.first(expect_type) if expect_type is not None else self.first()
+                                                            ~~~~~~~~~~^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\css\query.py", line 226, in first
+    raise NoMatches(f"No nodes match {self!r} on {self.node!r}")
+textual.css.query.NoMatches: No nodes match <DOMQuery query='#char-name'> on CharacterPanel()
+
+----------------------------------------
+4. InventoryPanel
+   Erro: No nodes match <DOMQuery query='#equipped-table'> on InventoryPanel()
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 169, in test_ui_components
+    inv_panel = InventoryPanel()
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 133, in __init__
+    self.character = character
+    ^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 254, in __set__
+    self._initialize_reactive(obj, self.name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 161, in _initialize_reactive
+    self._check_watchers(obj, name, default)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 305, in _check_watchers
+    invoke_watcher(obj, public_watch_function, old_value, value)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 81, in invoke_watcher
+    watch_result = cast(WatchCallbackNewValueType, watch_function)(value)
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 210, in watch_character
+    self.update_inventory_display()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 165, in update_inventory_display
+    equipped_table = self.query_one("#equipped-table")
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\dom.py", line 1260, in query_one
+    return query.only_one() if expect_type is None else query.only_one(expect_type)
+           ~~~~~~~~~~~~~~^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\css\query.py", line 255, in only_one
+    self.first(expect_type) if expect_type is not None else self.first()
+                                                            ~~~~~~~~~~^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\css\query.py", line 226, in first
+    raise NoMatches(f"No nodes match {self!r} on {self.node!r}")
+textual.css.query.NoMatches: No nodes match <DOMQuery query='#equipped-table'> on InventoryPanel()
+
+----------------------------------------

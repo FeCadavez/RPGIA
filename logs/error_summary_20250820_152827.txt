@@ -1,0 +1,57 @@
+RESUMO DE ERROS - RPGIA INTEGRATION TEST
+==================================================
+
+Total de erros encontrados: 2
+
+1. CharacterPanel
+   Erro: 'CharacterPanel' object has no attribute 'call_after_render'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 161, in test_ui_components
+    char_panel = CharacterPanel()
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 32, in __init__
+    self.character = character
+    ^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 254, in __set__
+    self._initialize_reactive(obj, self.name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 161, in _initialize_reactive
+    self._check_watchers(obj, name, default)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 305, in _check_watchers
+    invoke_watcher(obj, public_watch_function, old_value, value)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 81, in invoke_watcher
+    watch_result = cast(WatchCallbackNewValueType, watch_function)(value)
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 138, in watch_character
+    self.call_after_render(self.update_character_display)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CharacterPanel' object has no attribute 'call_after_render'. Did you mean: 'call_after_refresh'?
+
+----------------------------------------
+2. InventoryPanel
+   Erro: 'InventoryPanel' object has no attribute 'call_after_render'
+   Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\test_integration.py", line 168, in test_ui_components
+    inv_panel = InventoryPanel()
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 150, in __init__
+    self.character = character
+    ^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 254, in __set__
+    self._initialize_reactive(obj, self.name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 161, in _initialize_reactive
+    self._check_watchers(obj, name, default)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 305, in _check_watchers
+    invoke_watcher(obj, public_watch_function, old_value, value)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Felipe\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\textual\reactive.py", line 81, in invoke_watcher
+    watch_result = cast(WatchCallbackNewValueType, watch_function)(value)
+  File "C:\Users\Felipe\Documents\projetos\RPGIA\src\ui\widgets.py", line 232, in watch_character
+    self.call_after_render(self.update_inventory_display)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'InventoryPanel' object has no attribute 'call_after_render'. Did you mean: 'call_after_refresh'?
+
+----------------------------------------

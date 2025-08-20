@@ -1,0 +1,161 @@
+[
+  {
+    "info": {
+      "id": "c21437b3-20ea-4cd9-91f2-cedbadfee1d3",
+      "name": "Gareth, o Taverneiro",
+      "character_class": "commoner",
+      "race": "Human",
+      "background": "",
+      "personality_traits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
+      "created_at": "2025-08-20T12:29:11.507504",
+      "updated_at": "2025-08-20T12:29:11.507507"
+    },
+    "stats": {
+      "strength": 12,
+      "dexterity": 10,
+      "constitution": 14,
+      "intelligence": 13,
+      "wisdom": 15,
+      "charisma": 16
+    },
+    "combat": {
+      "max_hp": 10,
+      "current_hp": 10,
+      "max_mana": 0,
+      "current_mana": 0,
+      "armor_class": 10,
+      "initiative": 0,
+      "level": 1,
+      "experience": 0
+    },
+    "temporary_effects": [],
+    "inventory": [],
+    "npc_type": "ally",
+    "location": "Taverna do Dragão Dourado",
+    "personality": "Gareth é um homem robusto de meia-idade com uma barba bem cuidada. Ele é amigável e sempre tem uma história para contar sobre aventureiros que passaram por sua taverna.",
+    "background": "Gareth herdou a taverna de seu pai e tem servido aventureiros por mais de 20 anos. Ele conhece todos os rumores da cidade e pode ser uma fonte valiosa de informações.",
+    "relationships": {},
+    "dialogue_options": [
+      {
+        "id": "greeting",
+        "text": "Bem-vindo à Taverna do Dragão Dourado! Que posso fazer por você hoje?",
+        "triggers": [
+          "oi",
+          "olá",
+          "bom dia",
+          "boa tarde",
+          "boa noite"
+        ]
+      },
+      {
+        "id": "rumors",
+        "text": "Ah, você quer saber dos rumores da cidade? Bem, ouvi dizer que há problemas nas ruínas antigas ao norte...",
+        "triggers": [
+          "rumores",
+          "notícias",
+          "fofocas",
+          "problemas"
+        ]
+      },
+      {
+        "id": "quest",
+        "text": "Na verdade, tenho um pequeno problema que você poderia ajudar. Alguns ratos grandes apareceram no porão...",
+        "triggers": [
+          "trabalho",
+          "quest",
+          "missão",
+          "ajuda",
+          "problema"
+        ]
+      }
+    ],
+    "mood": "neutral"
+  },
+  {
+    "info": {
+      "id": "ee2b55ca-47f6-42e5-b7c3-d62b0207a6a1",
+      "name": "Marcus, o Guarda",
+      "character_class": "fighter",
+      "race": "Human",
+      "background": "",
+      "personality_traits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
+      "created_at": "2025-08-20T12:29:11.508281",
+      "updated_at": "2025-08-20T12:29:11.508284"
+    },
+    "stats": {
+      "strength": 15,
+      "dexterity": 12,
+      "constitution": 14,
+      "intelligence": 10,
+      "wisdom": 13,
+      "charisma": 11
+    },
+    "combat": {
+      "max_hp": 12,
+      "current_hp": 12,
+      "max_mana": 0,
+      "current_mana": 0,
+      "armor_class": 10,
+      "initiative": 0,
+      "level": 1,
+      "experience": 0
+    },
+    "temporary_effects": [],
+    "inventory": [],
+    "npc_type": "neutral",
+    "location": "Portão da Cidade",
+    "personality": "Marcus é um guarda experiente e cauteloso. Ele leva seu trabalho a sério e sempre está atento a possíveis ameaças.",
+    "background": "Marcus serviu na guarda da cidade por 15 anos. Ele conhece todos os habitantes locais e é respeitado por sua justiça.",
+    "relationships": {},
+    "dialogue_options": [],
+    "mood": "neutral"
+  },
+  {
+    "info": {
+      "id": "0517ca22-255b-4ebe-81ae-e3f12a2da46b",
+      "name": "Elena, a Mercadora",
+      "character_class": "commoner",
+      "race": "Human",
+      "background": "",
+      "personality_traits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
+      "created_at": "2025-08-20T12:29:11.509065",
+      "updated_at": "2025-08-20T12:29:11.509067"
+    },
+    "stats": {
+      "strength": 8,
+      "dexterity": 14,
+      "constitution": 10,
+      "intelligence": 16,
+      "wisdom": 12,
+      "charisma": 18
+    },
+    "combat": {
+      "max_hp": 8,
+      "current_hp": 8,
+      "max_mana": 0,
+      "current_mana": 0,
+      "armor_class": 10,
+      "initiative": 0,
+      "level": 1,
+      "experience": 0
+    },
+    "temporary_effects": [],
+    "inventory": [],
+    "npc_type": "neutral",
+    "location": "Mercado Central",
+    "personality": "Elena é uma mercadora astuta e amigável. Ela sempre tem as melhores ofertas e gosta de fazer negócios.",
+    "background": "Elena herdou a loja de seu pai e expandiu o negócio para incluir itens de todo o reino. Ela tem contatos em todas as cidades principais.",
+    "relationships": {},
+    "dialogue_options": [],
+    "mood": "neutral"
+  }
+]
