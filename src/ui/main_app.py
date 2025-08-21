@@ -16,6 +16,8 @@ import logging
 
 from character import CharacterManager, Character
 from aurora import AuroraIntegrator
+from ollama_integration import RPGIAContentManager
+from ollama_optimized import OptimizedRPGIAContentManager
 from ui.screens import MainScreen, CombatScreen, InventoryScreen
 
 logger = logging.getLogger(__name__)
@@ -34,6 +36,7 @@ class RPGIAApp(App):
     current_character: reactive[Optional[Character]] = reactive(None)
     character_manager: Optional[CharacterManager] = None
     aurora_integrator: Optional[AuroraIntegrator] = None
+    content_manager: Optional[RPGIAContentManager] = None
     
     def __init__(self, data_dir: str = "data"):
         super().__init__()
@@ -49,6 +52,27 @@ class RPGIAApp(App):
             # Inicializar gerenciadores
             self.character_manager = CharacterManager(self.data_dir)
             self.aurora_integrator = AuroraIntegrator("Aurora", self.data_dir)
+            
+            # Inicializar gerenciador de conteúdo Ollama otimizado
+            try:
+                self.content_manager = OptimizedRPGIAContentManager()
+                if self.content_manager.initialize():
+                    logger.info("✅ Ollama Content Manager Otimizado inicializado com sucesso")
+                else:
+                    # Fallback para versão original
+                    self.content_manager = RPGIAContentManager()
+                    if self.content_manager.initialize():
+                        logger.info("✅ Ollama Content Manager (fallback) inicializado")
+                    else:
+                        logger.warning("⚠️ Ollama não disponível - usando fallback")
+            except Exception as e:
+                logger.warning(f"⚠️ Erro ao inicializar versão otimizada: {e}")
+                # Fallback para versão original
+                self.content_manager = RPGIAContentManager()
+                if self.content_manager.initialize():
+                    logger.info("✅ Ollama Content Manager (fallback) inicializado")
+                else:
+                    logger.warning("⚠️ Ollama não disponível - usando fallback")
             
             # Carregar personagem ativo (primeiro disponível)
             characters = self.character_manager.get_all_characters()
@@ -99,6 +123,10 @@ class RPGIAApp(App):
     def get_character_manager(self) -> Optional[CharacterManager]:
         """Retorna o gerenciador de personagens"""
         return self.character_manager
+    
+    def get_content_manager(self) -> Optional[RPGIAContentManager]:
+        """Retorna o gerenciador de conteúdo Ollama"""
+        return self.content_manager
     
     def get_aurora_integrator(self) -> Optional[AuroraIntegrator]:
         """Retorna o integrador do Aurora"""

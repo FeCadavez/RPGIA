@@ -20,6 +20,7 @@ from rich import print as rprint
 sys.path.insert(0, str(Path(__file__).parent))
 
 from database.connection import DatabaseConnection
+from ollama_integration import OllamaRPGGenerator, RPGIAContentManager, quick_generate
 
 # Configuração do logger
 logger.remove()
@@ -173,6 +174,47 @@ def test_ollama_connection():
         console.print(f"[bold red]❌ Erro ao testar Ollama: {e}[/bold red]")
         return False
 
+def test_rpg_content_generation():
+    """Testa a geração de conteúdo RPG usando Ollama"""
+    console.print("\n[bold yellow]🎲 Testando geração de conteúdo RPG...[/bold yellow]")
+    
+    try:
+        # Inicializa o gerador de conteúdo
+        content_manager = RPGIAContentManager()
+        
+        if not content_manager.initialize():
+            console.print("[bold red]❌ Falha ao inicializar o gerador de conteúdo[/bold red]")
+            return False
+        
+        console.print("[bold green]✅ Gerador de conteúdo inicializado com sucesso![/bold green]")
+        
+        # Testa diferentes tipos de conteúdo
+        test_cases = [
+            ("Criando NPC", content_manager.create_npc, {"role": "merchant", "personality": "friendly"}),
+            ("Criando Adventure Hook", content_manager.create_adventure_hook, {"setting": "fantasy village"}),
+            ("Criando Encontro", content_manager.create_encounter, {"difficulty": "medium", "environment": "forest"}),
+            ("Criando Tesouro", content_manager.create_treasure, {"rarity": "uncommon"}),
+        ]
+        
+        for test_name, test_func, args in test_cases:
+            console.print(f"\n[cyan]📝 {test_name}...[/cyan]")
+            try:
+                result = test_func(**args)
+                if result:
+                    # Mostra apenas os primeiros 200 caracteres para não poluir a tela
+                    preview = result[:200] + "..." if len(result) > 200 else result
+                    console.print(f"[green]✅ Gerado:[/green] {preview}")
+                else:
+                    console.print(f"[red]❌ Falha na geração[/red]")
+            except Exception as e:
+                console.print(f"[red]❌ Erro: {e}[/red]")
+        
+        return True
+        
+    except Exception as e:
+        console.print(f"[bold red]❌ Erro ao testar geração de conteúdo: {e}[/bold red]")
+        return False
+
 def show_system_info():
     """Exibe informações do sistema"""
     console.print("\n[bold yellow]ℹ️  Informações do Sistema[/bold yellow]")
@@ -218,6 +260,11 @@ def main():
     db_ok = test_database_connection()
     ollama_ok = test_ollama_connection()
     
+    # Testa geração de conteúdo RPG se o Ollama estiver funcionando
+    rpg_gen_ok = False
+    if ollama_ok:
+        rpg_gen_ok = test_rpg_content_generation()
+    
     # Resumo final
     console.print("\n[bold yellow]📋 Resumo dos Testes[/bold yellow]")
     
@@ -227,15 +274,26 @@ def main():
     
     summary_table.add_row("Banco PostgreSQL", "✅" if db_ok else "❌")
     summary_table.add_row("Ollama LLM", "✅" if ollama_ok else "❌")
+    summary_table.add_row("Geração RPG", "✅" if rpg_gen_ok else "❌")
     
     console.print(summary_table)
     
-    if db_ok and ollama_ok:
-        console.print("\n[bold green]🎉 Sistema RPGIA pronto para uso![/bold green]")
-        console.print("[green]Próximos passos:[/green]")
+    if db_ok and ollama_ok and rpg_gen_ok:
+        console.print("\n[bold green]🎉 Sistema RPGIA totalmente funcional![/bold green]")
+        console.print("[green]Funcionalidades disponíveis:[/green]")
+        console.print("  🎲 Geração automática de conteúdo RPG")
+        console.print("  👤 Criação de NPCs dinâmicos")
+        console.print("  🗺️  Descrições de locais e cenários")
+        console.print("  ⚔️  Regras de combate personalizadas")
+        console.print("  🏆 Quest hooks e missões")
+        console.print("  🗡️  Itens mágicos e tesouros")
+        console.print("\n[green]Próximos passos:[/green]")
         console.print("  1. Criar um personagem")
         console.print("  2. Iniciar uma sessão de jogo")
         console.print("  3. Explorar o mundo e interagir com NPCs")
+    elif db_ok and ollama_ok:
+        console.print("\n[bold yellow]⚠️  Sistema parcialmente funcional[/bold yellow]")
+        console.print("[yellow]Ollama está conectado mas a geração de conteúdo falhou[/yellow]")
     else:
         console.print("\n[bold red]⚠️  Alguns componentes não estão funcionando[/bold red]")
         console.print("[yellow]Verifique as configurações e tente novamente[/yellow]")

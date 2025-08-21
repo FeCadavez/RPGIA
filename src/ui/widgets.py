@@ -8,15 +8,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from textual.app import ComposeResult
+import random
 from textual.containers import Container, Horizontal, Vertical, ScrollableContainer
 from textual.widgets import Static, DataTable, Input, Button, Label, ProgressBar
 from textual.reactive import reactive
 from textual import events
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Tuple
 import logging
 
 from character import Character, CharacterStats, CharacterCombat
 from narrative import create_narrative_response, get_narrative_suggestions
+from ollama_optimized import OptimizedRPGIAContentManager
 
 logger = logging.getLogger(__name__)
 
@@ -249,6 +251,14 @@ class ChatPanel(Static):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.chat_history: List[Dict[str, str]] = []
+        self.session_state: Dict[str, Any] = {
+            'current_location': 'taverna',
+            'current_npcs': ['Gareth'],
+            'mood': 'acolhedor',
+            'time_of_day': 'manhã',
+            'recent_actions': [],
+            'action_counter': 0
+        }
     
     def compose(self) -> ComposeResult:
         """Compoe o painel de chat"""
@@ -264,9 +274,35 @@ class ChatPanel(Static):
     
     def on_mount(self) -> None:
         """Configura o chat quando montado"""
-        self.add_message("Sistema", "Bem-vindo ao RPGIA! Digite suas ações no campo abaixo.")
+        self.add_message("Sistema", "Bem-vindo ao RPGIA + Ollama! Digite suas ações no campo abaixo.")
         self.add_message("Sistema", "Use F1, F2, F3 para navegar entre as telas.")
         self.add_message("Sistema", "Digite comandos como 'explorar', 'atacar', 'inventário' para interagir.")
+        
+        # Verificar se Ollama está disponível
+        app = self.app
+        content_manager = None
+        if hasattr(app, 'get_content_manager'):
+            content_manager = app.get_content_manager()
+        
+        if content_manager:
+            if isinstance(content_manager, OptimizedRPGIAContentManager):
+                self.add_message("Sistema", "🤖 Ollama/Llama2 integrado! (Streaming Ativo)")
+                self.add_message("Sistema", "  ⚡ Feedback imediato com streaming")
+                self.add_message("Sistema", "  /help - Ver todos os comandos")
+                self.add_message("Sistema", "  ⚡ /quick [prompt] - Geração ultra-rápida")
+                self.add_message("Sistema", "  /npc wizard mysterious - Gerar NPC")
+                self.add_message("Sistema", "  /quest mystery desert - Gerar quest")
+                self.add_message("Sistema", "  🌍 /context fantasy kingdom - Contexto completo")
+            else:
+                self.add_message("Sistema", "🤖 Ollama/Llama2 integrado! (Versão Original)")
+                self.add_message("Sistema", "  /help - Ver todos os comandos")
+                self.add_message("Sistema", "  ⚡ /quick [prompt] - Geração ultra-rápida")
+                self.add_message("Sistema", "  /npc wizard mysterious - Gerar NPC (rápido)")
+                self.add_message("Sistema", "  /quest mystery desert - Gerar quest (rápido)")
+                self.add_message("Sistema", "  🌍 /context fantasy kingdom - Contexto completo (8k tokens)")
+        else:
+            self.add_message("Sistema", "⚠️ Ollama não disponível - usando sistema narrativo padrão")
+        
         self.add_message("Narrativa", "Você está em uma taverna movimentada. O ar está cheio do aroma de cerveja e comida.")
         self.add_message("Narrativa", "Vários aventureiros conversam animadamente em mesas próximas.")
         self.add_message("Narrativa", "O taverneiro Gareth observa você com interesse.")
@@ -321,38 +357,616 @@ class ChatPanel(Static):
             self.add_message("Jogador", message)
             input_field.value = ""
             
-            # Aqui você pode adicionar lógica para processar a ação do jogador
-            # Por exemplo, chamar o módulo de narrativa ou sistema de dados
-            self.process_player_action(message)
+            # Verificar se é um comando especial
+            if self._is_special_command(message):
+                self._handle_special_command(message)
+            else:
+                # Processar ação normal do jogador
+                self.process_player_action(message)
+    
+    def _is_special_command(self, message: str) -> bool:
+        """Verifica se a mensagem é um comando especial"""
+        special_commands = [
+            "/npc", "/quest", "/location", "/item", "/encounter", 
+            "/treasure", "/puzzle", "/help", "/generate", "/context", "/quick"
+        ]
+        return any(message.lower().startswith(cmd) for cmd in special_commands)
+    
+    def _handle_special_command(self, command: str) -> None:
+        """Manipula comandos especiais para gerar conteúdo com Ollama"""
+        try:
+            app = self.app
+            content_manager = None
+            if hasattr(app, 'get_content_manager'):
+                content_manager = app.get_content_manager()
+            
+            if not content_manager:
+                self.add_message("Sistema", "❌ Ollama não está disponível para comandos especiais")
+                return
+            
+            command_lower = command.lower()
+            
+            if command_lower.startswith("/npc"):
+                self._generate_npc_command(content_manager, command)
+            elif command_lower.startswith("/quest"):
+                self._generate_quest_command(content_manager, command)
+            elif command_lower.startswith("/location"):
+                self._generate_location_command(content_manager, command)
+            elif command_lower.startswith("/item"):
+                self._generate_item_command(content_manager, command)
+            elif command_lower.startswith("/encounter"):
+                self._generate_encounter_command(content_manager, command)
+            elif command_lower.startswith("/treasure"):
+                self._generate_treasure_command(content_manager, command)
+            elif command_lower.startswith("/puzzle"):
+                self._generate_puzzle_command(content_manager, command)
+            elif command_lower.startswith("/help"):
+                self._show_help()
+            elif command_lower.startswith("/generate"):
+                self._generate_custom_content(content_manager, command)
+            elif command_lower.startswith("/context"):
+                self._generate_rpg_context(content_manager, command)
+            elif command_lower.startswith("/quick"):
+                self._generate_quick_content(content_manager, command)
+            else:
+                self.add_message("Sistema", "❌ Comando não reconhecido. Use /help para ver comandos disponíveis")
+                
+        except Exception as e:
+            logger.error(f"Erro ao processar comando especial: {e}")
+            self.add_message("Sistema", f"❌ Erro ao processar comando: {e}")
+    
+    def _generate_npc_command(self, content_manager, command: str) -> None:
+        """Gera NPC usando Ollama"""
+        try:
+            # Parse command: /npc [role] [personality]
+            parts = command.split()
+            role = parts[1] if len(parts) > 1 else "merchant"
+            personality = parts[2] if len(parts) > 2 else "friendly"
+            
+            self.add_message("Sistema", f"🤖 Gerando NPC {role} {personality}...")
+            
+            npc = content_manager.create_npc(role=role, personality=personality)
+            if npc:
+                self.add_message("NPC Gerado", npc)
+            else:
+                self.add_message("Sistema", "❌ Falha ao gerar NPC")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar NPC: {e}")
+            self.add_message("Sistema", f"❌ Erro ao gerar NPC: {e}")
+    
+    def _generate_quest_command(self, content_manager, command: str) -> None:
+        """Gera quest hook usando Ollama"""
+        try:
+            # Parse command: /quest [theme] [setting]
+            parts = command.split()
+            theme = parts[1] if len(parts) > 1 else "mystery"
+            setting = parts[2] if len(parts) > 2 else "fantasy"
+            
+            self.add_message("Sistema", f"🏆 Gerando quest {theme} em {setting}...")
+            
+            quest = content_manager.create_adventure_hook(theme=theme, setting=setting)
+            if quest:
+                self.add_message("Quest Gerada", quest)
+            else:
+                self.add_message("Sistema", "❌ Falha ao gerar quest")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar quest: {e}")
+            self.add_message("Sistema", f"❌ Erro ao gerar quest: {e}")
+    
+    def _generate_location_command(self, content_manager, command: str) -> None:
+        """Gera descrição de localização usando Ollama"""
+        try:
+            # Parse command: /location [type]
+            parts = command.split()
+            location_type = parts[1] if len(parts) > 1 else "tavern"
+            
+            self.add_message("Sistema", f"🗺️ Gerando localização {location_type}...")
+            
+            location = content_manager.create_location_description(location_type=location_type)
+            if location:
+                self.add_message("Localização Gerada", location)
+            else:
+                self.add_message("Sistema", "❌ Falha ao gerar localização")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar localização: {e}")
+            self.add_message("Sistema", f"❌ Erro ao gerar localização: {e}")
+    
+    def _generate_item_command(self, content_manager, command: str) -> None:
+        """Gera item mágico usando Ollama"""
+        try:
+            # Parse command: /item [type]
+            parts = command.split()
+            item_type = parts[1] if len(parts) > 1 else "sword"
+            
+            self.add_message("Sistema", f"🗡️ Gerando item mágico {item_type}...")
+            
+            item = content_manager.create_magic_item(item_type=item_type)
+            if item:
+                self.add_message("Item Gerado", item)
+            else:
+                self.add_message("Sistema", "❌ Falha ao gerar item")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar item: {e}")
+            self.add_message("Sistema", f"❌ Erro ao gerar item: {e}")
+    
+    def _generate_encounter_command(self, content_manager, command: str) -> None:
+        """Gera encontro usando Ollama"""
+        try:
+            # Parse command: /encounter [difficulty] [environment]
+            parts = command.split()
+            difficulty = parts[1] if len(parts) > 1 else "medium"
+            environment = parts[2] if len(parts) > 2 else "forest"
+            
+            self.add_message("Sistema", f"⚔️ Gerando encontro {difficulty} em {environment}...")
+            
+            encounter = content_manager.create_encounter(difficulty=difficulty, environment=environment)
+            if encounter:
+                self.add_message("Encontro Gerado", encounter)
+            else:
+                self.add_message("Sistema", "❌ Falha ao gerar encontro")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar encontro: {e}")
+            self.add_message("Sistema", f"❌ Erro ao gerar encontro: {e}")
+    
+    def _generate_treasure_command(self, content_manager, command: str) -> None:
+        """Gera tesouro usando Ollama"""
+        try:
+            # Parse command: /treasure [rarity]
+            parts = command.split()
+            rarity = parts[1] if len(parts) > 1 else "uncommon"
+            
+            self.add_message("Sistema", f"💎 Gerando tesouro {rarity}...")
+            
+            treasure = content_manager.create_treasure(rarity=rarity)
+            if treasure:
+                self.add_message("Tesouro Gerado", treasure)
+            else:
+                self.add_message("Sistema", "❌ Falha ao gerar tesouro")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar tesouro: {e}")
+            self.add_message("Sistema", f"❌ Erro ao gerar tesouro: {e}")
+    
+    def _generate_puzzle_command(self, content_manager, command: str) -> None:
+        """Gera puzzle usando Ollama"""
+        try:
+            # Parse command: /puzzle [theme]
+            parts = command.split()
+            theme = parts[1] if len(parts) > 1 else "ancient ruins"
+            
+            self.add_message("Sistema", f"🧩 Gerando puzzle {theme}...")
+            
+            puzzle = content_manager.create_puzzle(theme=theme)
+            if puzzle:
+                self.add_message("Puzzle Gerado", puzzle)
+            else:
+                self.add_message("Sistema", "❌ Falha ao gerar puzzle")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar puzzle: {e}")
+            self.add_message("Sistema", f"❌ Erro ao gerar puzzle: {e}")
+    
+    def _generate_custom_content(self, content_manager, command: str) -> None:
+        """Gera conteúdo customizado usando Ollama (versão rápida)"""
+        try:
+            # Parse command: /generate [prompt]
+            prompt = command[10:] if len(command) > 10 else "Create a magical forest description"
+            
+            self.add_message("Sistema", f"🤖 Gerando conteúdo: {prompt}...")
+            
+            # Use quick generation for faster responses
+            content = content_manager.generator.generate_quick_rpg_content(prompt, max_tokens=400)
+            if content:
+                self.add_message("Conteúdo Gerado", content)
+            else:
+                self.add_message("Sistema", "❌ Falha ao gerar conteúdo")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar conteúdo customizado: {e}")
+            self.add_message("Sistema", f"❌ Erro ao gerar conteúdo: {e}")
+    
+    def _generate_quick_content(self, content_manager, command: str) -> None:
+        """Gera conteúdo ultra-rápido usando Ollama com streaming"""
+        try:
+            # Parse command: /quick [prompt]
+            prompt = command[7:] if len(command) > 7 else "Create a short description"
+            
+            # Check if optimized version with streaming is available
+            if isinstance(content_manager, OptimizedRPGIAContentManager):
+                # Use streaming for immediate feedback
+                self._start_streaming_quick_content(content_manager, prompt)
+            else:
+                # Use regular generation
+                self.add_message("Sistema", f"⚡ Gerando conteúdo rápido: {prompt}...")
+                content = content_manager.generator.generate_quick_rpg_content(prompt, max_tokens=150, temperature=0.6)
+                if content:
+                    self.add_message("Conteúdo Rápido", content)
+                else:
+                    self.add_message("Sistema", "❌ Falha ao gerar conteúdo rápido")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar conteúdo rápido: {e}")
+            self.add_message("Sistema", f"❌ Erro ao gerar conteúdo rápido: {e}")
+    
+    def _start_streaming_quick_content(self, content_manager, prompt: str) -> None:
+        """Inicia streaming de conteúdo rápido de forma assíncrona"""
+        # Add initial message
+        self.add_message("Conteúdo Rápido", "")
+        
+        # Start streaming in background thread
+        import threading
+        thread = threading.Thread(
+            target=self._run_streaming_quick_content_thread,
+            args=(content_manager, prompt),
+            daemon=True
+        )
+        thread.start()
+    
+    def _run_streaming_quick_content_thread(self, content_manager, prompt: str) -> None:
+        """Executa streaming de conteúdo rápido em thread separada"""
+        try:
+            # Get streaming response
+            full_response = ""
+            first_chunk = True
+            
+            for chunk in content_manager.stream_generate(prompt):
+                if first_chunk:
+                    # Replace empty message with first chunk
+                    self.call_after_refresh(self._update_last_message, "Conteúdo Rápido", chunk)
+                    first_chunk = False
+                else:
+                    # Append to the last message
+                    self.call_after_refresh(self._append_to_last_message, chunk)
+                
+                full_response += chunk
+                
+                # Small delay to allow UI to update
+                import time
+                time.sleep(0.05)  # Faster updates for better streaming
+            
+            # If no response was generated, show fallback
+            if not full_response.strip():
+                self.call_after_refresh(self._update_last_message, "Conteúdo Rápido", "❌ Falha ao gerar conteúdo")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar conteúdo rápido com streaming: {e}")
+            self.call_after_refresh(self._update_last_message, "Conteúdo Rápido", "❌ Erro ao gerar conteúdo")
+    
+    def _generate_rpg_context(self, content_manager, command: str) -> None:
+        """Gera contexto RPG completo usando Ollama (16k tokens)"""
+        try:
+            # Parse command: /context [theme] [setting]
+            parts = command.split()
+            theme = parts[1] if len(parts) > 1 else "fantasy"
+            setting = parts[2] if len(parts) > 2 else "medieval kingdom"
+            
+            self.add_message("Sistema", f"🌍 Gerando contexto RPG {theme} em {setting} (16k tokens)...")
+            
+            # Create a comprehensive prompt for RPG context generation
+            prompt = f"""
+            Create a comprehensive RPG context for a {theme} adventure set in {setting}. 
+            
+            Include:
+            1. A detailed world description with history and lore
+            2. Current situation and main conflict/threat
+            3. Starting location with vivid descriptions
+            4. Key NPCs and organizations
+            5. Multiple quest options and directions
+            6. Atmosphere and mood details
+            7. Hooks for player engagement
+            
+            Make it engaging, detailed, and provide multiple paths for players to explore.
+            Format it like a professional RPG module introduction.
+            """
+            
+            # Use the new comprehensive context method
+            content = content_manager.create_comprehensive_context(theme, setting)
+            
+            if content:
+                # Split long content into multiple messages if needed
+                self._send_long_content("Contexto RPG Gerado", content)
+            else:
+                self.add_message("Sistema", "❌ Falha ao gerar contexto RPG")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar contexto RPG: {e}")
+            self.add_message("Sistema", f"❌ Erro ao gerar contexto RPG: {e}")
+    
+    def _send_long_content(self, sender: str, content: str) -> None:
+        """Envia conteúdo longo dividindo em múltiplas mensagens se necessário"""
+        max_chars_per_message = 2000  # Limit per message to avoid UI issues
+        
+        if len(content) <= max_chars_per_message:
+            self.add_message(sender, content)
+        else:
+            # Split content into paragraphs and send in chunks
+            paragraphs = content.split('\n\n')
+            current_chunk = ""
+            
+            for paragraph in paragraphs:
+                if len(current_chunk) + len(paragraph) > max_chars_per_message:
+                    if current_chunk:
+                        self.add_message(sender, current_chunk.strip())
+                    current_chunk = paragraph
+                else:
+                    current_chunk += "\n\n" + paragraph if current_chunk else paragraph
+            
+            # Send remaining content
+            if current_chunk:
+                self.add_message(sender, current_chunk.strip())
+    
+    def _show_help(self) -> None:
+        """Mostra ajuda dos comandos especiais"""
+        help_text = """
+🎲 Comandos Especiais do RPGIA + Ollama (Otimizados para Velocidade):
+
+⚡ COMANDOS RÁPIDOS (60s timeout):
+/npc [role] [personality] - Gera NPC rapidamente
+/quest [theme] [setting] - Gera quest hook rapidamente
+/location [type] - Gera localização rapidamente
+/item [type] - Gera item mágico rapidamente
+/encounter [difficulty] [environment] - Gera encontro rapidamente
+/treasure [rarity] - Gera tesouro rapidamente
+/puzzle [theme] - Gera puzzle rapidamente
+/quick [prompt] - Geração ultra-rápida (200 tokens)
+/generate [prompt] - Geração rápida (600 tokens)
+
+🌍 COMANDOS COMPLETOS (2min timeout):
+/context [theme] [setting] - Gera contexto RPG completo (8k tokens)
+
+Exemplos Rápidos:
+/quick describe a tavern
+/npc wizard mysterious
+/quest mystery desert
+/location castle
+/item sword
+/encounter medium forest
+/treasure legendary
+/puzzle temple
+
+Exemplos Completos:
+/context fantasy medieval kingdom
+/context sci-fi space station
+/generate Create a detailed dragon's lair
+
+⚡ Otimizações de Velocidade:
+- Timeouts reduzidos (30s vs 2min)
+- Parâmetros otimizados (top_k, top_p, repeat_penalty)
+- Prompts simplificados
+- Token limits ajustados
+- Headers otimizados
+
+🌟 Comando Especial /context:
+- Gera contexto RPG completo com 8k tokens
+- Inclui mundo, história, NPCs, quests e atmosfera
+- Formato profissional de módulo RPG
+- Múltiplas opções de exploração
+        """
+        self.add_message("Sistema", help_text)
     
     def process_player_action(self, action: str) -> None:
-        """Processa uma ação do jogador"""
-        # Usar o sistema narrativo para gerar resposta
+        """Processa uma ação do jogador usando Ollama/Llama2 com streaming"""
+        # Atualizar estado da sessão
+        self._update_session_state(action)
+        
+        # Tentar usar o Ollama para gerar resposta narrativa
         try:
-            # Gerar resposta narrativa baseada na ação
-            narrative_response = create_narrative_response(action, "jogador em aventura")
+            # Obter o gerenciador de conteúdo da aplicação
+            app = self.app
+            content_manager = None
+            if hasattr(app, 'get_content_manager'):
+                content_manager = app.get_content_manager()
+            
+            if content_manager:
+                # Verificar se é versão otimizada com streaming
+                if isinstance(content_manager, OptimizedRPGIAContentManager):
+                    # Usar streaming para narrativa (feedback imediato)
+                    self._start_streaming_narrative(content_manager, action)
+                else:
+                    # Usar versão original
+                    narrative_response = self._generate_ollama_narrative(content_manager, action)
+                    self.add_message("Narrativa (Llama2)", narrative_response)
+                
+                # Gerar sugestões usando Ollama
+                suggestions = self._generate_ollama_suggestions(content_manager, action)
+                if suggestions:
+                    suggestion_text = "Sugestões: " + ", ".join(suggestions[:3])
+                    self.add_message("Sistema", suggestion_text)
+            else:
+                # Fallback para sistema narrativo original
+                self._fallback_narrative(action)
+                
+        except Exception as e:
+            logger.warning(f"Erro no sistema Ollama: {e}")
+            # Fallback para respostas simples
+            self._fallback_narrative(action)
+    
+    def _generate_ollama_narrative(self, content_manager, action: str) -> str:
+        """Gera narrativa usando Ollama/Llama2 (versão otimizada)"""
+        try:
+            # Use optimized content manager if available
+            if isinstance(content_manager, OptimizedRPGIAContentManager):
+                # Update context with current session state
+                content_manager.update_context(
+                    current_location=self.session_state['current_location'],
+                    mood=self.session_state['mood'],
+                    current_npcs=self.session_state['current_npcs']
+                )
+                return content_manager.create_narrative(action) or f"Você {action} e observa o resultado."
+            else:
+                # Fallback to original method
+                prompt = f"Describe what happens when a D&D player {action} in a {self.session_state['current_location']}"
+                response = content_manager.generator.generate_quick_rpg_content(prompt, max_tokens=200, temperature=0.7)
+                return response or f"Você {action} e observa o resultado."
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar narrativa com Ollama: {e}")
+            return f"Você {action} e observa o resultado."
+    
+    def _start_streaming_narrative(self, content_manager, action: str) -> None:
+        """Inicia streaming de narrativa de forma assíncrona"""
+        # Add initial message
+        self.add_message("Narrativa (Llama2)", "")
+        
+        # Start streaming in background thread
+        import threading
+        thread = threading.Thread(
+            target=self._run_streaming_narrative_thread,
+            args=(content_manager, action),
+            daemon=True
+        )
+        thread.start()
+    
+    def _run_streaming_narrative_thread(self, content_manager, action: str) -> None:
+        """Executa streaming de narrativa em thread separada"""
+        try:
+            # Update context with current session state
+            content_manager.update_context(
+                current_location=self.session_state['current_location'],
+                mood=self.session_state['mood'],
+                current_npcs=self.session_state['current_npcs']
+            )
+            
+            # Create prompt for narrative
+            prompt = f"Describe what happens when a D&D player {action}"
+            
+            # Get streaming response
+            full_response = ""
+            first_chunk = True
+            
+            for chunk in content_manager.stream_generate(prompt):
+                if first_chunk:
+                    # Replace empty message with first chunk
+                    self.call_after_refresh(self._update_last_message, "Narrativa (Llama2)", chunk)
+                    first_chunk = False
+                else:
+                    # Append to the last message
+                    self.call_after_refresh(self._append_to_last_message, chunk)
+                
+                full_response += chunk
+                
+                # Small delay to allow UI to update
+                import time
+                time.sleep(0.05)  # Faster updates for better streaming
+            
+            # If no response was generated, show fallback
+            if not full_response.strip():
+                self.call_after_refresh(self._update_last_message, "Narrativa (Llama2)", f"Você {action} e observa o resultado.")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar narrativa com streaming: {e}")
+            self.call_after_refresh(self._update_last_message, "Narrativa (Llama2)", f"Você {action} e observa o resultado.")
+    
+    def _update_last_message(self, sender: str, new_content: str) -> None:
+        """Atualiza a última mensagem do chat"""
+        try:
+            # Find the last message in chat history
+            if self.chat_history:
+                self.chat_history[-1]['message'] = new_content
+                self.chat_history[-1]['sender'] = sender
+            
+            # Update the display
+            self.update_chat_display()
+        except Exception as e:
+            logger.error(f"Erro ao atualizar última mensagem: {e}")
+    
+    def _append_to_last_message(self, additional_content: str) -> None:
+        """Adiciona conteúdo à última mensagem do chat"""
+        try:
+            # Find the last message in chat history
+            if self.chat_history:
+                self.chat_history[-1]['message'] += additional_content
+            
+            # Update the display
+            self.update_chat_display()
+        except Exception as e:
+            logger.error(f"Erro ao adicionar à última mensagem: {e}")
+    
+    def _generate_ollama_suggestions(self, content_manager, action: str) -> list:
+        """Gera sugestões de ações usando Ollama/Llama2 (versão rápida)"""
+        try:
+            prompt = f"Suggest 3 actions for a player who {action} in a {self.session_state['current_location']}. Return only action names separated by commas."
+            
+            # Use quick generation for faster responses
+            response = content_manager.generator.generate_quick_rpg_content(prompt, max_tokens=80, temperature=0.6)
+            
+            if response:
+                # Parse the response to extract suggestions
+                suggestions = [s.strip() for s in response.split(',') if s.strip()]
+                return suggestions[:3]  # Return max 3 suggestions
+            else:
+                return ["explorar", "conversar", "investigar"]
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar sugestões com Ollama: {e}")
+            return ["explorar", "conversar", "investigar"]
+    
+    def _fallback_narrative(self, action: str) -> None:
+        """Sistema de fallback para narrativa quando Ollama não está disponível"""
+        try:
+            # Tentar usar o sistema narrativo original
+            from narrative import generate_narrative, get_advanced_suggestions
+            
+            player_id = "player_001"
+            narrative_response = generate_narrative(player_id, action)
             self.add_message("Narrativa", narrative_response)
             
-            # Adicionar sugestões de ações
-            suggestions = get_narrative_suggestions(action)
+            suggestions = get_advanced_suggestions(player_id)
             if suggestions:
                 suggestion_text = "Sugestões: " + ", ".join(suggestions[:3])
                 self.add_message("Sistema", suggestion_text)
                 
         except Exception as e:
-            # Fallback para respostas simples se o sistema narrativo falhar
-            logger.warning(f"Erro no sistema narrativo: {e}")
-            import random
-            responses = [
-                "Você avança cuidadosamente pela floresta...",
-                "O ar está pesado com a presença de magia...",
-                "Você sente que algo está observando você...",
-                "Uma brisa fresca sopra entre as árvores...",
-                "O som de passos distantes ecoa na escuridão..."
+            logger.warning(f"Erro no sistema narrativo de fallback: {e}")
+            # Fallback final para respostas simples
+            fallback_responses = [
+                f"Você {action} e observa o resultado.",
+                f"Ao {action}, algo interessante acontece.",
+                f"Você decide {action} e sente que fez a escolha certa.",
+                f"Com determinação, você {action}."
             ]
-            
-            response = random.choice(responses)
-            self.add_message("Narrativa", response)
+            self.add_message("Narrativa", random.choice(fallback_responses))
+            self.add_message("Sistema", "Sugestões: explorar, conversar, investigar")
+    
+    def _update_session_state(self, action: str) -> None:
+        """Atualiza o estado da sessão baseado na ação"""
+        action_lower = action.lower()
+        
+        # Adicionar ação ao histórico
+        self.session_state['recent_actions'].append(action)
+        if len(self.session_state['recent_actions']) > 10:
+            self.session_state['recent_actions'].pop(0)
+        
+        # Atualizar local baseado na ação
+        if any(word in action_lower for word in ["entrar", "ir para", "chegar"]):
+            if "taverna" in action_lower:
+                self.session_state['current_location'] = 'taverna'
+                self.session_state['current_npcs'] = ['Gareth']
+                self.session_state['mood'] = 'acolhedor'
+            elif "cidade" in action_lower:
+                self.session_state['current_location'] = 'cidade'
+                self.session_state['current_npcs'] = ['Elena', 'Marcus']
+                self.session_state['mood'] = 'agitado'
+            elif "floresta" in action_lower:
+                self.session_state['current_location'] = 'floresta'
+                self.session_state['current_npcs'] = []
+                self.session_state['mood'] = 'misterioso'
+        
+        # Atualizar humor baseado na ação
+        if any(word in action_lower for word in ["atacar", "lutar", "combater"]):
+            self.session_state['mood'] = 'tenso'
+        elif any(word in action_lower for word in ["falar", "conversar", "olá", "oi"]):
+            self.session_state['mood'] = 'acolhedor'
+        
+        # Incrementar contador
+        self.session_state['action_counter'] += 1
+    
+
 
     def on_key(self, event) -> None:
         """Manipula teclas especiais no chat"""

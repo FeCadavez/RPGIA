@@ -1,0 +1,29 @@
+# Training dependencies for RPGIA model
+# Install with: pip install -r requirements_training.txt
+
+# Core ML libraries
+torch>=2.0.0
+transformers>=4.30.0
+datasets>=2.12.0
+accelerate>=0.20.0
+
+# Tokenization and text processing
+tokenizers>=0.13.0
+sentencepiece>=0.1.99
+
+# Training utilities
+wandb>=0.15.0  # Optional: for experiment tracking
+tensorboard>=2.13.0  # Optional: for training visualization
+
+# Data processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Utilities
+tqdm>=4.65.0
+rich>=13.0.0
+loguru>=0.7.0
+
+# Optional: for better performance
+bitsandbytes>=0.41.0  # For 8-bit training
+peft>=0.4.0  # For parameter efficient fine-tuning

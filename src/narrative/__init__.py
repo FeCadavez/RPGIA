@@ -1,16 +1,25 @@
 """
-Módulo de Narrativas para RPGIA
-Sistema de geração e integração de narrativas ricas e variadas
+Módulo de Narrativa para RPGIA
+Sistema de geração de narrativas dinâmicas e contextuais
 """
 
 from .integrator import (
-    NarrativeIntegrator,
     create_narrative_response,
-    get_narrative_suggestions
+    get_narrative_suggestions,
+    NarrativeIntegrator
+)
+
+from .generator import (
+    generate_narrative,
+    get_narrative_suggestions as get_advanced_suggestions,
+    AdvancedNarrativeGenerator
 )
 
 __all__ = [
+    'create_narrative_response',
+    'get_narrative_suggestions',
     'NarrativeIntegrator',
-    'create_narrative_response', 
-    'get_narrative_suggestions'
+    'generate_narrative',
+    'get_advanced_suggestions',
+    'AdvancedNarrativeGenerator'
 ]

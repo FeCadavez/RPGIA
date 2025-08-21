@@ -1,0 +1,13 @@
+{
+  "custom_model_name": "rpgia-rpg-model",
+  "base_model": "llama2:13b",
+  "test_results": [],
+  "comparison": {
+    "base_model": "llama2:13b",
+    "custom_model": "rpgia-rpg-model",
+    "test_prompt": "Create a combat rule for D&D 5e:",
+    "base_response": "\n**Combat Rule: Critical Hits and Misses**\n\nIn the heat of battle, heroes may find themselves landing critical hits or missing their mark entirely. When this happens, the outcome can be dire or delightful, depending on the situation. Here's how critical hits and misses work in our D&D 5e combat rule:\n\nCritical Hits:\n\n* A roll of a 20 on an attack roll is considered a critical hit.\n* The attack deals extra damage equal to the weapon's damage die + 1d4.\n* If the attack roll is a natural 20 (a 20 on the d20), the attack deals double the weapon's damage die + 1d4.\n\nCritical Misses:\n\n* A roll of a 1 on an attack roll is considered a critical miss.\n* The attack misses entirely and",
+    "custom_response": ""
+  },
+  "timestamp": "2025-08-20 20:54:15"
+}
