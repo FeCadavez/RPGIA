@@ -429,3 +429,4 @@ class AdventureExtractor:
                     rules.append(rule[:300])  # Limit length
         
         return rules[:10]  # Reasonable limit
+

@@ -1,7 +1,10 @@
-Aurora/*
-./Aurora*
-test*
+Aurora*
+tests/*
 debug*
-test_*
 adventures/*
 models/*
+rpgia_debug*
+data/*
+database/*
+ollama_results/*
+

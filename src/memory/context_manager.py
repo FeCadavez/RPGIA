@@ -524,3 +524,4 @@ def get_current_context(player_id: str, db_handler=None, force_refresh: bool = F
     """
     manager = ContextManager(db_handler)
     return manager.get_current_context(player_id, force_refresh)
+

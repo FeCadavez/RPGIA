@@ -130,3 +130,4 @@ class PDFLoader:
             logger.error(f"Individual page extraction failed: {e}")
             
         return pages
+

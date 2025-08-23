@@ -60,3 +60,4 @@ SELECT name, type, rarity FROM items;
 \echo ''
 \echo 'Próximo passo: Configure as variáveis de ambiente'
 \echo 'e execute o sistema Python!'
+

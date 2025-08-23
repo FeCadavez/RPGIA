@@ -1,31 +1,40 @@
-# Dependências principais (versões compatíveis com Windows)
-psycopg2-binary==2.9.7          # Driver PostgreSQL para Python
-sqlalchemy==2.0.23              # ORM para banco de dados
-python-dotenv==1.0.0            # Gerenciamento de variáveis de ambiente
-requests==2.31.0                # Requisições HTTP para API do Ollama
-pydantic==2.5.0                 # Validação de dados e modelos
-click==8.1.7                    # Interface de linha de comando
+# RPGIA D&D Rules Engine Dependencies
+# Core dependencies for the D&D 5.1 SRD-compliant rules engine
 
-# Dependências de desenvolvimento
-pytest==7.4.3                   # Framework de testes
-pytest-cov==4.1.0               # Cobertura de testes
-black==23.11.0                  # Formatação de código
-flake8==6.1.0                   # Linting
-mypy==1.7.1                     # Verificação de tipos
+# Data validation and models
+pydantic>=2.0.0,<3.0.0
 
-# Dependências para manipulação de dados (versões mais recentes e estáveis)
-# pandas==2.1.4                   # Comentado temporariamente - causa problemas de compilação
-openpyxl==3.1.2                 # Leitura de arquivos Excel
-xlrd==2.0.1                     # Leitura de arquivos Excel antigos
+# CLI framework
+click>=8.0.0,<9.0.0
 
-# Dependências para logging e monitoramento
-loguru==0.7.2                   # Logging avançado
-rich==13.7.0                    # Interface de terminal rica
+# YAML configuration files
+pyyaml>=6.0,<7.0
 
-# Dependências alternativas para manipulação de dados
-# Usando bibliotecas mais leves que não precisam de compilação
-tabulate==0.9.0                 # Para exibição de tabelas
+# Rich logging and output (optional but recommended)
+rich>=13.0.0,<14.0.0
 
-# Dependências para interface gráfica
-textual==0.52.1                 # Framework TUI avançado para interfaces de terminal
-textual-dev==1.5.0              # Ferramentas de desenvolvimento para textual
+# Database support
+psycopg2-binary>=2.9.0,<3.0.0  # PostgreSQL adapter
+asyncpg>=0.28.0,<1.0.0         # Async PostgreSQL (optional)
+
+# XML parsing for Aurora files (optional - requires Microsoft Visual C++ Build Tools on Windows)
+# lxml>=4.9.0,<5.0.0
+
+# Testing framework
+pytest>=7.0.0,<8.0.0
+pytest-cov>=4.0.0,<5.0.0
+pytest-asyncio>=0.21.0,<1.0.0
+
+# Development tools
+black>=23.0.0,<24.0.0          # Code formatting
+flake8>=6.0.0,<7.0.0           # Linting
+mypy>=1.0.0,<2.0.0             # Type checking
+
+# Optional: FastAPI for web API
+fastapi>=0.100.0,<1.0.0
+uvicorn>=0.22.0,<1.0.0
+
+# Optional: Additional utilities
+python-multipart>=0.0.6,<1.0.0  # For file uploads
+python-jose[cryptography]>=3.3.0,<4.0.0  # JWT tokens (if needed)
+passlib[bcrypt]>=1.7.4,<2.0.0   # Password hashing (if needed)

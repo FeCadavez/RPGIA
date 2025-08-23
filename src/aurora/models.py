@@ -318,3 +318,4 @@ class AuroraCharacter:
             created_at=datetime.fromisoformat(data.get("created_at", datetime.now().isoformat())),
             updated_at=datetime.fromisoformat(data.get("updated_at", datetime.now().isoformat()))
         )
+

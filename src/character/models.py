@@ -379,3 +379,4 @@ class NPC(Character):
         npc.mood = data.get("mood", "neutral")
         
         return npc
+

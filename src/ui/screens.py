@@ -11,11 +11,13 @@ from textual.app import ComposeResult
 from textual.containers import Container, Horizontal, Vertical
 from textual.screen import Screen
 from textual.widgets import Static, Button, Label
+from textual.events import Key
 from typing import Optional
 import logging
 
 from character import Character
 from ui.widgets import CharacterPanel, InventoryPanel, ChatPanel, CombatPanel
+from ui.adventure_screen import AdventureInfoWidget
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +33,7 @@ class MainScreen(Screen):
         self.character_panel = None
         self.inventory_panel = None
         self.chat_panel = None
+        self.adventure_info_widget = None
     
     def compose(self) -> ComposeResult:
         """Compoe a tela principal"""
@@ -41,32 +44,78 @@ class MainScreen(Screen):
                 with Container(id="main-buttons"):
                     yield Button("Combate (F2)", id="combat-button")
                     yield Button("Inventário (F3)", id="inventory-button")
+                    yield Button("Aventuras (F4)", id="adventures-button")
+                    yield Button("Salvar e Sair (Ctrl+S)", id="save-exit-button")
                     yield Button("Sair (Ctrl+Q)", id="exit-button")
             
+            # Adventure info widget
+            yield AdventureInfoWidget(id="adventure-info-widget")
+            
             # Área principal dividida em duas colunas
+            logger.info("Creating main content area with character, inventory, and chat panels")
             with Horizontal(id="main-content"):
                 # Coluna esquerda: Personagem e Inventário
+                logger.info("Creating left column with character and inventory panels")
                 with Vertical(id="left-column"):
                     yield CharacterPanel(id="main-character-panel")
                     yield InventoryPanel(id="main-inventory-panel")
                 
                 # Coluna direita: Chat
+                logger.info("Creating right column with chat panel")
                 with Vertical(id="right-column"):
                     yield ChatPanel(id="main-chat-panel")
     
     def on_mount(self) -> None:
         """Configura a tela quando montada"""
-        # Obter referências aos painéis
-        self.character_panel = self.query_one("#main-character-panel", CharacterPanel)
-        self.inventory_panel = self.query_one("#main-inventory-panel", InventoryPanel)
-        self.chat_panel = self.query_one("#main-chat-panel", ChatPanel)
-        
-        # Atualizar com o personagem ativo
-        app = self.app
-        if hasattr(app, 'get_current_character'):
-            character = app.get_current_character()
-            if character:
-                self.update_character(character)
+        logger.info("MainScreen on_mount called")
+        try:
+            # Obter referências aos painéis
+            logger.info("Querying for character panel...")
+            self.character_panel = self.query_one("#main-character-panel", CharacterPanel)
+            logger.info("Character panel found successfully")
+            
+            logger.info("Querying for inventory panel...")
+            self.inventory_panel = self.query_one("#main-inventory-panel", InventoryPanel)
+            logger.info("Inventory panel found successfully")
+            
+            logger.info("Querying for chat panel...")
+            self.chat_panel = self.query_one("#main-chat-panel", ChatPanel)
+            logger.info("Chat panel found successfully")
+            
+            logger.info("Querying for adventure info widget...")
+            self.adventure_info_widget = self.query_one("#adventure-info-widget", AdventureInfoWidget)
+            logger.info("Adventure info widget found successfully")
+            
+            logger.info("All panels referenced successfully")
+            
+            # Atualizar com o personagem ativo
+            app = self.app
+            if hasattr(app, 'get_current_character'):
+                character = app.get_current_character()
+                if character:
+                    logger.info(f"Updating character: {character.info.name}")
+                    self.update_character(character)
+                else:
+                    logger.warning("No current character found")
+            else:
+                logger.warning("App has no get_current_character method")
+            
+            # Update adventure info if available
+            logger.info("Updating adventure info")
+            self.update_adventure_info()
+            
+            # Focus the chat input field for immediate typing
+            logger.info("Focusing chat input field")
+            try:
+                chat_input = self.chat_panel.query_one("#chat-input-field")
+                chat_input.focus()
+                logger.info("Chat input field focused successfully")
+            except Exception as e:
+                logger.warning(f"Could not focus chat input field: {e}")
+            
+            logger.info("MainScreen on_mount completed successfully")
+        except Exception as e:
+            logger.error(f"Error in MainScreen on_mount: {e}", exc_info=True)
     
     def update_character(self, character: Character) -> None:
         """Atualiza a tela com um novo personagem"""
@@ -79,14 +128,115 @@ class MainScreen(Screen):
         """Chamado quando o personagem ativo muda"""
         self.update_character(character)
     
+    def on_screen_resume(self) -> None:
+        """Called when the screen becomes active again"""
+        # Update adventure info when returning to main screen
+        self.update_adventure_info()
+    
     def on_button_pressed(self, event) -> None:
         """Manipula pressionamento de botões"""
         if event.button.id == "combat-button":
             self.app.push_screen(CombatScreen())
         elif event.button.id == "inventory-button":
             self.app.push_screen(InventoryScreen())
+        elif event.button.id == "save-exit-button":
+            self.save_and_exit()
+        elif event.button.id == "adventures-button":
+            self.show_adventure_selection()
         elif event.button.id == "exit-button":
             self.app.exit()
+    
+    def save_and_exit(self) -> None:
+        """Salva o estado atual e sai do jogo"""
+        logger.info("Save and exit requested")
+        try:
+            # Get current adventure session
+            app = self.app
+            if hasattr(app, 'get_current_adventure_session'):
+                session = app.get_current_adventure_session()
+                if session:
+                    logger.info(f"Saving adventure session: {session.session_id}")
+                    # Save the current state
+                    if hasattr(app, 'story_manager'):
+                        app.story_manager.save_current_context(session.session_id)
+                        logger.info("Adventure state saved successfully")
+                    
+                    # Show confirmation message
+                    self.notify("✅ Aventura salva com sucesso! Saindo...", severity="information")
+                    
+                    # Exit after a short delay to show the message
+                    self.app.call_after_refresh(self.app.exit)
+                else:
+                    logger.warning("No current adventure session to save")
+                    self.notify("⚠️ Nenhuma aventura ativa para salvar", severity="warning")
+                    self.app.exit()
+            else:
+                logger.warning("App has no get_current_adventure_session method")
+                self.app.exit()
+        except Exception as e:
+            logger.error(f"Error during save and exit: {e}", exc_info=True)
+            self.notify("❌ Erro ao salvar aventura", severity="error")
+            self.app.exit()
+
+    def show_adventure_selection(self) -> None:
+        """Show adventure selection screen"""
+        try:
+            from ui.adventure_screen import AdventureSelectionScreen
+            
+            app = self.app
+            character = app.get_current_character()
+            if character and hasattr(app, 'story_manager'):
+                self.app.push_screen(AdventureSelectionScreen(app.story_manager, character.id))
+            else:
+                self.notify("No character or story manager available", severity="warning")
+        except Exception as e:
+            logger.error(f"Error showing adventure selection: {e}")
+            self.notify("Error showing adventure selection", severity="error")
+    
+    def on_key(self, event: Key) -> None:
+        """Manipula eventos de teclado"""
+        if event.key == "f2":
+            self.app.push_screen(CombatScreen())
+        elif event.key == "f3":
+            self.app.push_screen(InventoryScreen())
+        elif event.key == "f4":
+            self.show_adventure_selection()
+        elif event.key == "ctrl+s":
+            self.save_and_exit()
+
+    def update_adventure_info(self) -> None:
+        """Update adventure information display"""
+        try:
+            app = self.app
+            logger.info(f"Updating adventure info - current_adventure: {hasattr(app, 'current_adventure')}, current_session_id: {getattr(app, 'current_session_id', None)}")
+            
+            if (hasattr(app, 'current_adventure') and app.current_adventure and 
+                hasattr(app, 'story_manager') and app.story_manager and
+                hasattr(app, 'current_session_id') and app.current_session_id):
+                
+                # Get story summary
+                summary = app.story_manager.get_story_summary(app.current_session_id)
+                logger.info(f"Adventure info - name: {app.current_adventure.adventure_name}, location: {app.current_adventure.current_location}, summary: {summary[:50]}...")
+                
+                # Update adventure info widget
+                if self.adventure_info_widget:
+                    self.adventure_info_widget.update_info(
+                        adventure_name=app.current_adventure.adventure_name,
+                        location=app.current_adventure.current_location,
+                        summary=summary
+                    )
+                    logger.info("Adventure info widget updated successfully")
+                else:
+                    logger.warning("Adventure info widget not found")
+            else:
+                # Clear adventure info
+                if self.adventure_info_widget:
+                    self.adventure_info_widget.clear_info()
+                    logger.info("Adventure info cleared")
+                else:
+                    logger.warning("Adventure info widget not found for clearing")
+        except Exception as e:
+            logger.error(f"Error updating adventure info: {e}")
 
 
 class CombatScreen(Screen):

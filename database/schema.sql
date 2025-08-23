@@ -281,3 +281,4 @@ INSERT INTO items (name, type, rarity, description, weight, value) VALUES
 -- - Sistema de reputação
 -- - Eventos aleatórios
 -- - Sistema de clima e tempo
+

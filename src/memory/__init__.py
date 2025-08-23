@@ -34,3 +34,4 @@ __all__ = [
     'fetch_inventory_history',
     'MemoryHandler'
 ]
+

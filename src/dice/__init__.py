@@ -2,3 +2,4 @@
 # Responsável por simular dados virtuais e calcular resultados
 
 __all__ = []
+

@@ -1,440 +1,235 @@
 """
-Parser para arquivos XML do Aurora Builder
+Aurora Builder XML Parser
+
+Parses .dnd5e character files from Aurora Builder to extract character data
+for use in the RPGIA combat system.
 """
+
+import logging
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Dict, List, Optional, Any
-import logging
-from datetime import datetime
-
-from .models import (
-    AuroraCharacter, AuroraAbilityScores, AuroraProficiency,
-    AuroraSpell, AuroraClass, AuroraRace, AuroraBackground,
-    AuroraItem
-)
+from typing import Dict, Optional, List, Any
+from dataclasses import dataclass
 
 logger = logging.getLogger(__name__)
 
 
-class AuroraParser:
-    """
-    Parser para arquivos XML do Aurora Builder
-    """
+@dataclass
+class AuroraCharacter:
+    """Basic character data extracted from Aurora files"""
+    name: str
+    race: str
+    character_class: str
+    background: str
+    level: int
+    strength: int
+    dexterity: int
+    constitution: int
+    intelligence: int
+    wisdom: int
+    charisma: int
+    armor_class: Optional[int] = None
+    hit_points: Optional[int] = None
+    speed: Optional[int] = None
+    proficiency_bonus: Optional[int] = None
+    source_file: Optional[Path] = None
+    spells: List[str] = None  # List of spell IDs the character knows
     
-    def __init__(self, aurora_dir: str = "Aurora"):
-        """
-        Inicializa o parser
-        
-        Args:
-            aurora_dir: Diretório onde estão os arquivos do Aurora Builder
-        """
-        self.aurora_dir = Path(aurora_dir)
-        self.characters_dir = self.aurora_dir / "Characters"
-        
-    def parse_character_file(self, file_path: str) -> AuroraCharacter:
-        """
-        Faz o parse de um arquivo de personagem do Aurora Builder
-        
-        Args:
-            file_path: Caminho para o arquivo .dnd5e
-            
-        Returns:
-            AuroraCharacter: Personagem parseado
-        """
-        file_path = Path(file_path)
-        
-        if not file_path.exists():
-            raise FileNotFoundError(f"Arquivo não encontrado: {file_path}")
-        
+    def get_ability_modifier(self, ability: str) -> int:
+        """Get ability modifier using D&D 5e formula"""
+        ability_scores = {
+            'strength': self.strength,
+            'dexterity': self.dexterity,
+            'constitution': self.constitution,
+            'intelligence': self.intelligence,
+            'wisdom': self.wisdom,
+            'charisma': self.charisma
+        }
+        score = ability_scores.get(ability.lower(), 10)
+        return (score - 10) // 2
+    
+    def get_spellcasting_ability(self) -> str:
+        """Get the primary spellcasting ability for this character class"""
+        spellcasting_abilities = {
+            'wizard': 'intelligence',
+            'sorcerer': 'charisma',
+            'warlock': 'charisma',
+            'cleric': 'wisdom',
+            'druid': 'wisdom',
+            'ranger': 'wisdom',
+            'paladin': 'charisma',
+            'bard': 'charisma',
+            'artificer': 'intelligence'
+        }
+        return spellcasting_abilities.get(self.character_class.lower(), 'intelligence')
+    
+    def get_spell_save_dc(self) -> int:
+        """Calculate spell save DC"""
+        spellcasting_ability = self.get_spellcasting_ability()
+        ability_modifier = self.get_ability_modifier(spellcasting_ability)
+        return 8 + ability_modifier + self.proficiency_bonus
+    
+    def get_spell_attack_bonus(self) -> int:
+        """Calculate spell attack bonus"""
+        spellcasting_ability = self.get_spellcasting_ability()
+        ability_modifier = self.get_ability_modifier(spellcasting_ability)
+        return ability_modifier + self.proficiency_bonus
+
+
+class AuroraParser:
+    """Parser for Aurora Builder .dnd5e character files"""
+    
+    def __init__(self):
+        self.logger = logging.getLogger(__name__)
+    
+    def parse_character_file(self, file_path: Path) -> Optional[AuroraCharacter]:
+        """Parse a .dnd5e character file and extract basic character data"""
         try:
+            self.logger.info(f"Parsing Aurora character file: {file_path}")
+            
+            # Parse XML
             tree = ET.parse(file_path)
             root = tree.getroot()
             
-            # Extrair informações básicas
-            character = self._parse_basic_info(root, str(file_path))
+            # Extract basic character info
+            name = self._get_text_content(root, ".//name", "Unknown")
+            race = self._get_text_content(root, ".//race", "Unknown")
+            character_class = self._get_text_content(root, ".//class", "Unknown")
+            background = self._get_text_content(root, ".//background", "Unknown")
+            level = int(self._get_text_content(root, ".//level", "1"))
             
-            # Extrair atributos
-            character.ability_scores = self._parse_ability_scores(root)
+            # Extract ability scores
+            abilities_section = root.find(".//abilities")
+            if abilities_section is None:
+                self.logger.warning(f"No abilities section found in {file_path}")
+                return None
             
-            # Extrair raça
-            character.race = self._parse_race(root)
+            strength = int(self._get_text_content(abilities_section, "strength", "10"))
+            dexterity = int(self._get_text_content(abilities_section, "dexterity", "10"))
+            constitution = int(self._get_text_content(abilities_section, "constitution", "10"))
+            intelligence = int(self._get_text_content(abilities_section, "intelligence", "10"))
+            wisdom = int(self._get_text_content(abilities_section, "wisdom", "10"))
+            charisma = int(self._get_text_content(abilities_section, "charisma", "10"))
             
-            # Extrair classe
-            character.character_class = self._parse_class(root)
+            # Calculate proficiency bonus based on level
+            proficiency_bonus = self._calculate_proficiency_bonus(level)
             
-            # Extrair background
-            character.background = self._parse_background(root)
+            # Extract spells
+            spells = self._extract_spells(root)
             
-            # Extrair aparência
-            self._parse_appearance(root, character)
+            character = AuroraCharacter(
+                name=name,
+                race=race,
+                character_class=character_class,
+                background=background,
+                level=level,
+                strength=strength,
+                dexterity=dexterity,
+                constitution=constitution,
+                intelligence=intelligence,
+                wisdom=wisdom,
+                charisma=charisma,
+                spells=spells,
+                proficiency_bonus=proficiency_bonus,
+                source_file=file_path
+            )
             
-            # Extrair proficiências
-            character.proficiencies = self._parse_proficiencies(root)
-            
-            # Extrair magias
-            character.spells = self._parse_spells(root)
-            character.spell_slots = self._parse_spell_slots(root)
-            
-            # Extrair equipamento
-            character.equipment = self._parse_equipment(root)
-            character.currency = self._parse_currency(root)
-            
-            # Extrair informações adicionais
-            self._parse_additional_info(root, character)
-            
-            logger.info(f"Personagem '{character.name}' parseado com sucesso")
+            self.logger.info(f"Successfully parsed character: {name}")
             return character
             
         except Exception as e:
-            logger.error(f"Erro ao fazer parse do arquivo {file_path}: {e}")
-            raise
+            self.logger.error(f"Error parsing character file {file_path}: {e}")
+            return None
     
-    def parse_all_characters(self) -> List[AuroraCharacter]:
-        """
-        Faz o parse de todos os arquivos de personagem no diretório
-        
-        Returns:
-            List[AuroraCharacter]: Lista de personagens parseados
-        """
-        characters = []
-        
-        if not self.characters_dir.exists():
-            logger.warning(f"Diretório de personagens não encontrado: {self.characters_dir}")
-            return characters
-        
-        for file_path in self.characters_dir.glob("*.dnd5e"):
-            try:
-                character = self.parse_character_file(str(file_path))
-                characters.append(character)
-            except Exception as e:
-                logger.error(f"Erro ao processar {file_path}: {e}")
-                continue
-        
-        logger.info(f"Processados {len(characters)} personagens")
-        return characters
+    def _get_text_content(self, parent: ET.Element, xpath: str, default: str = "") -> str:
+        """Get text content of an element, with fallback to default"""
+        element = parent.find(xpath)
+        if element is not None and element.text:
+            return element.text.strip()
+        return default
     
-    def _parse_basic_info(self, root: ET.Element, source_file: str) -> AuroraCharacter:
-        """Extrai informações básicas do personagem"""
-        # Informações de display
-        display = root.find("display-properties")
-        name = display.find("name").text if display.find("name") is not None else "Unknown"
-        race = display.find("race").text if display.find("race") is not None else "Human"
-        character_class = display.find("class").text if display.find("class") is not None else "Fighter"
-        level = int(display.find("level").text) if display.find("level") is not None else 1
-        
-        # Informações de input
-        input_elem = root.find("build/input")
-        player_name = ""
-        experience = 0
-        gender = ""
-        backstory = ""
-        
-        if input_elem is not None:
-            player_name = input_elem.find("player-name").text if input_elem.find("player-name") is not None else ""
-            experience = int(input_elem.find("experience").text) if input_elem.find("experience") is not None else 0
-            gender = input_elem.find("gender").text if input_elem.find("gender") is not None else ""
-            backstory = input_elem.find("backstory").text if input_elem.find("backstory") is not None else ""
-        
-        return AuroraCharacter(
-            name=name,
-            player_name=player_name,
-            level=level,
-            experience=experience,
-            gender=gender,
-            backstory=backstory,
-            source_file=source_file
-        )
+    def _calculate_proficiency_bonus(self, level: int) -> int:
+        """Calculate proficiency bonus based on character level"""
+        if level >= 17:
+            return 6
+        elif level >= 13:
+            return 5
+        elif level >= 9:
+            return 4
+        elif level >= 5:
+            return 3
+        else:
+            return 2
     
-    def _parse_ability_scores(self, root: ET.Element) -> AuroraAbilityScores:
-        """Extrai os atributos do personagem"""
-        abilities = root.find("build/abilities")
-        if abilities is None:
-            return AuroraAbilityScores()
-        
-        return AuroraAbilityScores(
-            strength=int(abilities.find("strength").text) if abilities.find("strength") is not None else 10,
-            dexterity=int(abilities.find("dexterity").text) if abilities.find("dexterity") is not None else 10,
-            constitution=int(abilities.find("constitution").text) if abilities.find("constitution") is not None else 10,
-            intelligence=int(abilities.find("intelligence").text) if abilities.find("intelligence") is not None else 10,
-            wisdom=int(abilities.find("wisdom").text) if abilities.find("wisdom") is not None else 10,
-            charisma=int(abilities.find("charisma").text) if abilities.find("charisma") is not None else 10
-        )
-    
-    def _parse_race(self, root: ET.Element) -> AuroraRace:
-        """Extrai informações da raça"""
-        # Procurar por elementos de raça nos níveis
-        race_name = "Human"
-        subrace = ""
-        size = "Medium"
-        speed = 30
-        traits = []
-        languages = []
-        
-        # Procurar nos elementos do primeiro nível
-        elements = root.find("build/elements")
-        if elements is not None:
-            for element in elements.findall("element[@type='Race']"):
-                race_name = element.get("name", "Human")
-                break
-            
-            # Procurar por subraça
-            for element in elements.findall("element[@type='Sub Race']"):
-                subrace = element.get("name", "")
-                break
-        
-        # Extrair idiomas e características da raça
-        for element in elements.findall("element[@type='Language']") if elements else []:
-            lang_name = element.get("name", "")
-            if lang_name:
-                languages.append(lang_name)
-        
-        for element in elements.findall("element[@type='Racial Trait']") if elements else []:
-            trait_name = element.get("name", "")
-            if trait_name:
-                traits.append(trait_name)
-        
-        return AuroraRace(
-            name=race_name,
-            subrace=subrace,
-            size=size,
-            speed=speed,
-            traits=traits,
-            languages=languages
-        )
-    
-    def _parse_class(self, root: ET.Element) -> AuroraClass:
-        """Extrai informações da classe"""
-        class_name = "Fighter"
-        level = 1
-        archetype = ""
-        features = []
-        
-        # Procurar por elementos de classe
-        elements = root.find("build/elements")
-        if elements is not None:
-            for element in elements.findall("element[@type='Class']"):
-                class_name = element.get("name", "Fighter")
-                level = int(element.get("requiredLevel", "1"))
-                break
-            
-            # Procurar por arquétipo
-            for element in elements.findall("element[@type='Archetype']"):
-                archetype = element.get("name", "")
-                break
-            
-            # Procurar por características de classe
-            for element in elements.findall("element[@type='Class Feature']"):
-                feature_name = element.get("name", "")
-                if feature_name:
-                    features.append(feature_name)
-        
-        return AuroraClass(
-            name=class_name,
-            level=level,
-            archetype=archetype,
-            features=features
-        )
-    
-    def _parse_background(self, root: ET.Element) -> AuroraBackground:
-        """Extrai informações do background"""
-        background_name = "Acolyte"
-        feature = ""
-        traits = []
-        
-        # Procurar por elementos de background
-        elements = root.find("build/elements")
-        if elements is not None:
-            for element in elements.findall("element[@type='Background']"):
-                background_name = element.get("name", "Acolyte")
-                break
-            
-            # Procurar por características de background
-            for element in elements.findall("element[@type='Background Feature']"):
-                feature = element.get("name", "")
-                break
-        
-        return AuroraBackground(
-            name=background_name,
-            feature=feature,
-            traits=traits
-        )
-    
-    def _parse_appearance(self, root: ET.Element, character: AuroraCharacter):
-        """Extrai informações de aparência"""
-        appearance = root.find("build/appearance")
-        if appearance is None:
-            return
-        
-        character.height = appearance.find("height").text if appearance.find("height") is not None else ""
-        character.weight = appearance.find("weight").text if appearance.find("weight") is not None else ""
-        character.age = appearance.find("age").text if appearance.find("age") is not None else ""
-        character.eyes = appearance.find("eyes").text if appearance.find("eyes") is not None else ""
-        character.skin = appearance.find("skin").text if appearance.find("skin") is not None else ""
-        character.hair = appearance.find("hair").text if appearance.find("hair") is not None else ""
-    
-    def _parse_proficiencies(self, root: ET.Element) -> List[AuroraProficiency]:
-        """Extrai proficienciências"""
-        proficiencies = []
-        
-        elements = root.find("build/elements")
-        if elements is None:
-            return proficiencies
-        
-        for element in elements.findall("element[@type='Proficiency']"):
-            name = element.get("name", "")
-            if not name:
-                continue
-            
-            # Determinar tipo baseado no nome
-            prof_type = "skill"
-            if "weapon" in name.lower():
-                prof_type = "weapon"
-            elif "armor" in name.lower():
-                prof_type = "armor"
-            elif "tool" in name.lower():
-                prof_type = "tool"
-            elif "language" in name.lower():
-                prof_type = "language"
-            
-            proficiencies.append(AuroraProficiency(
-                name=name,
-                type=prof_type,
-                source="class"  # Simplificado
-            ))
-        
-        return proficiencies
-    
-    def _parse_spells(self, root: ET.Element) -> List[AuroraSpell]:
-        """Extrai magias"""
+    def _extract_spells(self, root: ET.Element) -> List[str]:
+        """Extract spell IDs from character XML"""
         spells = []
         
-        # Procurar na seção de magias
-        magic = root.find("build/magic")
-        if magic is None:
-            return spells
+        # Look for spell elements
+        for spell_elem in root.findall(".//spell"):
+            spell_id = spell_elem.get("id")
+            if spell_id:
+                spells.append(spell_id)
         
-        # Procurar por cantrips
-        spellcasting = magic.find("spellcasting")
-        if spellcasting is not None:
-            cantrips = spellcasting.find("cantrips")
-            if cantrips is not None:
-                for spell in cantrips.findall("spell"):
-                    spells.append(AuroraSpell(
-                        name=spell.get("name", ""),
-                        level=0,
-                        spell_id=spell.get("id", "")
-                    ))
-            
-            # Procurar por magias de nível
-            spells_elem = spellcasting.find("spells")
-            if spells_elem is not None:
-                for spell in spells_elem.findall("spell"):
-                    level = int(spell.get("level", "1"))
-                    spells.append(AuroraSpell(
-                        name=spell.get("name", ""),
-                        level=level,
-                        spell_id=spell.get("id", "")
-                    ))
+        # Also look for spell elements in other formats
+        for spell_elem in root.findall(".//element[@type='Spell']"):
+            spell_id = spell_elem.get("registered")
+            if spell_id:
+                spells.append(spell_id)
         
         return spells
     
-    def _parse_spell_slots(self, root: ET.Element) -> Dict[str, int]:
-        """Extrai slots de magia"""
-        spell_slots = {}
-        
-        magic = root.find("build/magic")
-        if magic is None:
-            return spell_slots
-        
-        spellcasting = magic.find("spellcasting")
-        if spellcasting is None:
-            return spell_slots
-        
-        slots = spellcasting.find("slots")
-        if slots is None:
-            return spell_slots
-        
-        # Extrair slots por nível
-        for i in range(1, 10):
-            slot_key = f"s{i}"
-            if slot_key in slots.attrib:
-                spell_slots[f"level_{i}"] = int(slots.get(slot_key, "0"))
-        
-        return spell_slots
-    
-    def _parse_equipment(self, root: ET.Element) -> List[AuroraItem]:
-        """Extrai equipamento"""
-        equipment = []
-        
-        # Procurar por equipamento na seção de input
-        input_elem = root.find("build/input")
-        if input_elem is None:
-            return equipment
-        
-        # Procurar por moeda
-        currency_elem = input_elem.find("currency")
-        if currency_elem is not None:
-            equipment_elem = currency_elem.find("equipment")
-            if equipment_elem is not None and equipment_elem.text:
-                # Parsear equipamento como texto
-                equipment_text = equipment_elem.text.strip()
-                if equipment_text:
-                    # Dividir por linhas e criar itens básicos
-                    for line in equipment_text.split('\n'):
-                        line = line.strip()
-                        if line:
-                            equipment.append(AuroraItem(
-                                name=line,
-                                type="gear"
-                            ))
-        
-        return equipment
-    
-    def _parse_currency(self, root: ET.Element) -> Dict[str, int]:
-        """Extrai moeda"""
-        currency = {}
-        
-        input_elem = root.find("build/input")
-        if input_elem is None:
-            return currency
-        
-        currency_elem = input_elem.find("currency")
-        if currency_elem is None:
-            return currency
-        
-        currency["copper"] = int(currency_elem.find("copper").text) if currency_elem.find("copper") is not None else 0
-        currency["silver"] = int(currency_elem.find("silver").text) if currency_elem.find("silver") is not None else 0
-        currency["electrum"] = int(currency_elem.find("electrum").text) if currency_elem.find("electrum") is not None else 0
-        currency["gold"] = int(currency_elem.find("gold").text) if currency_elem.find("gold") is not None else 0
-        currency["platinum"] = int(currency_elem.find("platinum").text) if currency_elem.find("platinum") is not None else 0
-        
-        return currency
-    
-    def _parse_additional_info(self, root: ET.Element, character: AuroraCharacter):
-        """Extrai informações adicionais"""
-        input_elem = root.find("build/input")
-        if input_elem is None:
-            return
-        
-        # Procurar por notas
-        notes = input_elem.find("notes")
-        if notes is not None:
-            left_note = notes.find("note[@column='left']")
-            right_note = notes.find("note[@column='right']")
+    def discover_character_files(self, directory: Path) -> List[Path]:
+        """Find all .dnd5e character files in a directory"""
+        try:
+            if not directory.exists():
+                self.logger.warning(f"Directory does not exist: {directory}")
+                return []
             
-            if left_note is not None and left_note.text:
-                character.notes += left_note.text + "\n"
-            if right_note is not None and right_note.text:
-                character.notes += right_note.text + "\n"
-        
-        # Procurar por quest
-        quest = input_elem.find("quest")
-        if quest is not None and quest.text:
-            character.quest = quest.text
-        
-        # Procurar por aliados
-        organization = input_elem.find("organization")
-        if organization is not None:
-            allies = organization.find("allies")
-            if allies is not None and allies.text:
-                character.allies = allies.text
+            character_files = list(directory.glob("*.dnd5e"))
+            self.logger.info(f"Found {len(character_files)} character files in {directory}")
+            return character_files
+            
+        except Exception as e:
+            self.logger.error(f"Error discovering character files in {directory}: {e}")
+            return []
+
+
+if __name__ == "__main__":
+    import sys
+    
+    logging.basicConfig(level=logging.INFO)
+    
+    if len(sys.argv) < 2:
+        print("Usage: python src/aurora/parser.py <path_to_dnd5e_file_or_directory>")
+        sys.exit(1)
+    
+    path = Path(sys.argv[1])
+    parser = AuroraParser()
+    
+    if path.is_file() and path.suffix == '.dnd5e':
+        # Parse single file
+        character = parser.parse_character_file(path)
+        if character:
+            print(f"Parsed character: {character.name} (Level {character.level} {character.race} {character.character_class})")
+            print(f"  STR: {character.strength} ({character.get_ability_modifier('strength'):+d})")
+            print(f"  DEX: {character.dexterity} ({character.get_ability_modifier('dexterity'):+d})")
+            print(f"  CON: {character.constitution} ({character.get_ability_modifier('constitution'):+d})")
+            print(f"  INT: {character.intelligence} ({character.get_ability_modifier('intelligence'):+d})")
+            print(f"  WIS: {character.wisdom} ({character.get_ability_modifier('wisdom'):+d})")
+            print(f"  CHA: {character.charisma} ({character.get_ability_modifier('charisma'):+d})")
+            print(f"  Proficiency Bonus: +{character.proficiency_bonus}")
+        else:
+            print("Failed to parse character file")
+    elif path.is_dir():
+        # Discover and parse all files in directory
+        files = parser.discover_character_files(path)
+        print(f"Found {len(files)} character files:")
+        for file_path in files:
+            character = parser.parse_character_file(file_path)
+            if character:
+                print(f"  - {character.name} (Level {character.level} {character.race} {character.character_class})")
+            else:
+                print(f"  - FAILED: {file_path.name}")
+    else:
+        print("Path must be a .dnd5e file or directory containing .dnd5e files")

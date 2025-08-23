@@ -18,7 +18,7 @@ echo.
 
 REM Verificar se as dependências estão instaladas
 echo Verificando dependencias...
-python -c "import textual, rich, click, loguru, tabulate" >nul 2>&1
+python -c "import textual, rich, click, loguru, tabulate, psycopg2" >nul 2>&1
 if errorlevel 1 (
     echo Instalando dependencias...
     pip install -r requirements.txt
@@ -44,6 +44,19 @@ if not exist "data\characters.json" (
     python -c "from src.character.manager import CharacterManager; cm = CharacterManager('data'); cm.create_sample_characters()"
 )
 
+REM Verificar se as tabelas de história estão configuradas
+echo Verificando tabelas de historia...
+python -c "from src.memory.db_handler import MemoryHandler; mh = MemoryHandler(); print('Tabelas de historia OK')" >nul 2>&1
+if errorlevel 1 (
+    echo Configurando tabelas de historia...
+    python setup_story_tables.py
+    if errorlevel 1 (
+        echo ERRO: Falha ao configurar tabelas de historia
+        pause
+        exit /b 1
+    )
+)
+
 echo.
 echo ========================================
 echo    Iniciando RPGIA...
@@ -53,13 +66,14 @@ echo Controles:
 echo - F1: Tela Principal
 echo - F2: Tela de Combate  
 echo - F3: Tela de Inventario
+echo - F4: Gerenciar Aventuras
 echo - Ctrl+Q: Sair
 echo.
 echo Pressione qualquer tecla para continuar...
 pause >nul
 
 REM Executar o RPGIA
-python run_ui.py
+python src/ui/main_app.py
 
 echo.
 echo RPGIA finalizado.

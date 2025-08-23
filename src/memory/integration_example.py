@@ -410,3 +410,4 @@ def generate_ai_response_with_context(player_id: str, user_message: str) -> str:
     memory_integration.save_narrative_response(response, "resposta_ia")
     
     return response
+

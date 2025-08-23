@@ -382,3 +382,4 @@ Para problemas ou dúvidas:
 2. Executar script de teste
 3. Verificar conectividade com PostgreSQL
 4. Consultar documentação do psycopg2
+

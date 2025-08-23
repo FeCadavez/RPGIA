@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from textual.app import ComposeResult
 import random
 from textual.containers import Container, Horizontal, Vertical, ScrollableContainer
-from textual.widgets import Static, DataTable, Input, Button, Label, ProgressBar
+from textual.widgets import Static, DataTable, Input, Button, Label, ProgressBar, TextArea
 from textual.reactive import reactive
 from textual import events
 from typing import Optional, List, Dict, Any, Tuple
@@ -266,7 +266,7 @@ class ChatPanel(Static):
             yield Label("Chat & Narrativa", classes="panel-title")
             
             with ScrollableContainer(id="chat-history"):
-                yield Static("", id="chat-display")
+                yield TextArea("", id="chat-display", read_only=True)
             
             with Container(id="chat-input"):
                 yield Input(placeholder="Digite sua ação...", id="chat-input-field")
@@ -274,46 +274,109 @@ class ChatPanel(Static):
     
     def on_mount(self) -> None:
         """Configura o chat quando montado"""
-        self.add_message("Sistema", "Bem-vindo ao RPGIA + Ollama! Digite suas ações no campo abaixo.")
-        self.add_message("Sistema", "Use F1, F2, F3 para navegar entre as telas.")
-        self.add_message("Sistema", "Digite comandos como 'explorar', 'atacar', 'inventário' para interagir.")
-        
-        # Verificar se Ollama está disponível
+        # Check if we're continuing an existing adventure
         app = self.app
-        content_manager = None
-        if hasattr(app, 'get_content_manager'):
-            content_manager = app.get_content_manager()
+        session_id = getattr(app, 'current_session_id', None)
         
-        if content_manager:
-            if isinstance(content_manager, OptimizedRPGIAContentManager):
-                self.add_message("Sistema", "🤖 Ollama/Llama2 integrado! (Streaming Ativo)")
-                self.add_message("Sistema", "  ⚡ Feedback imediato com streaming")
-                self.add_message("Sistema", "  /help - Ver todos os comandos")
-                self.add_message("Sistema", "  ⚡ /quick [prompt] - Geração ultra-rápida")
-                self.add_message("Sistema", "  /npc wizard mysterious - Gerar NPC")
-                self.add_message("Sistema", "  /quest mystery desert - Gerar quest")
-                self.add_message("Sistema", "  🌍 /context fantasy kingdom - Contexto completo")
-            else:
-                self.add_message("Sistema", "🤖 Ollama/Llama2 integrado! (Versão Original)")
-                self.add_message("Sistema", "  /help - Ver todos os comandos")
-                self.add_message("Sistema", "  ⚡ /quick [prompt] - Geração ultra-rápida")
-                self.add_message("Sistema", "  /npc wizard mysterious - Gerar NPC (rápido)")
-                self.add_message("Sistema", "  /quest mystery desert - Gerar quest (rápido)")
-                self.add_message("Sistema", "  🌍 /context fantasy kingdom - Contexto completo (8k tokens)")
+        if session_id:
+            # Load existing chat history for this session
+            self.load_chat_history(session_id)
         else:
-            self.add_message("Sistema", "⚠️ Ollama não disponível - usando sistema narrativo padrão")
-        
-        self.add_message("Narrativa", "Você está em uma taverna movimentada. O ar está cheio do aroma de cerveja e comida.")
-        self.add_message("Narrativa", "Vários aventureiros conversam animadamente em mesas próximas.")
-        self.add_message("Narrativa", "O taverneiro Gareth observa você com interesse.")
-        
-        # Adicionar mais mensagens para testar o scroll
-        self.add_sample_messages()
+            # Show welcome messages for new adventure
+            self.add_message("Sistema", "Bem-vindo ao RPGIA + Ollama! Digite suas ações no campo abaixo.")
+            self.add_message("Sistema", "Use F1, F2, F3 para navegar entre as telas.")
+            self.add_message("Sistema", "Digite comandos como 'explorar', 'atacar', 'inventário' para interagir.")
+            self.add_message("Sistema", "💡 Dica: Selecione texto no chat e use Ctrl+C para copiar!")
+            
+            # Verificar se Ollama está disponível
+            content_manager = None
+            if hasattr(app, 'get_content_manager'):
+                content_manager = app.get_content_manager()
+            
+            if content_manager:
+                if isinstance(content_manager, OptimizedRPGIAContentManager):
+                    self.add_message("Sistema", "🤖 Ollama/Llama2 integrado! (Streaming Ativo)")
+                    self.add_message("Sistema", "  ⚡ Feedback imediato com streaming")
+                    self.add_message("Sistema", "  /help - Ver todos os comandos")
+                    self.add_message("Sistema", "  ⚡ /quick [prompt] - Geração ultra-rápida")
+                    self.add_message("Sistema", "  /npc wizard mysterious - Gerar NPC")
+                    self.add_message("Sistema", "  /quest mystery desert - Gerar quest")
+                    self.add_message("Sistema", "  🌍 /context fantasy kingdom - Contexto completo")
+                else:
+                    self.add_message("Sistema", "🤖 Ollama/Llama2 integrado! (Versão Original)")
+                    self.add_message("Sistema", "  /help - Ver todos os comandos")
+                    self.add_message("Sistema", "  ⚡ /quick [prompt] - Geração ultra-rápida")
+                    self.add_message("Sistema", "  /npc wizard mysterious - Gerar NPC (rápido)")
+                    self.add_message("Sistema", "  /quest mystery desert - Gerar quest (rápido)")
+                    self.add_message("Sistema", "  🌍 /context fantasy kingdom - Contexto completo (8k tokens)")
+            else:
+                self.add_message("Sistema", "⚠️ Ollama não disponível - usando sistema narrativo padrão")
+            
+            self.add_message("Narrativa", "Você está em uma taverna movimentada. O ar está cheio do aroma de cerveja e comida.")
+            self.add_message("Sistema", "Vários aventureiros conversam animadamente em mesas próximas.")
+            self.add_message("Sistema", "O taverneiro Gareth observa você com interesse.")
+            
+            # Adicionar mais mensagens para testar o scroll
+            self.add_sample_messages()
     
     def add_message(self, sender: str, message: str) -> None:
         """Adiciona uma mensagem ao histórico"""
         self.chat_history.append({"sender": sender, "message": message})
         self.update_chat_display()
+    
+    def load_chat_history(self, session_id: str) -> None:
+        """Load chat history from database for existing adventure"""
+        try:
+            from memory.db_handler import fetch_chat_history
+            
+            # Get character ID from app
+            app = self.app
+            character_id = None
+            if hasattr(app, 'get_current_character'):
+                character = app.get_current_character()
+                if character:
+                    character_id = character.id
+            
+            if character_id:
+                # Fetch chat history from database
+                chat_history = fetch_chat_history(character_id, last_n=50)  # Get last 50 messages
+                
+                if chat_history:
+                    # Clear current chat history
+                    self.chat_history = []
+                    
+                    # Add system message indicating loaded history
+                    self.add_message("Sistema", f"📚 Carregando histórico da aventura... ({len(chat_history)} mensagens)")
+                    
+                    # Add chat history messages
+                    for chat_entry in chat_history:
+                        if chat_entry.get('session_id') == session_id:
+                            # Add player message
+                            if chat_entry.get('message'):
+                                self.add_message("Jogador", chat_entry['message'])
+                            
+                            # Add AI response
+                            if chat_entry.get('response'):
+                                self.add_message("Narrativa (Llama2)", chat_entry['response'])
+                    
+                    # Add continuation message
+                    self.add_message("Sistema", "✅ Aventura carregada! Continue de onde parou...")
+                    
+                    logger.info(f"Loaded {len(chat_history)} chat messages for session {session_id}")
+                else:
+                    # No chat history found, show welcome message
+                    self.add_message("Sistema", "🆕 Nova aventura iniciada! Digite suas ações para começar.")
+                    logger.info(f"No chat history found for session {session_id}")
+            else:
+                # Fallback if no character found
+                self.add_message("Sistema", "⚠️ Erro ao carregar histórico - personagem não encontrado")
+                logger.warning(f"No character found for loading chat history")
+                
+        except Exception as e:
+            logger.error(f"Error loading chat history for session {session_id}: {e}", exc_info=True)
+            self.add_message("Sistema", f"⚠️ Erro ao carregar histórico: {e}")
+            # Fallback to welcome message
+            self.add_message("Sistema", "🆕 Nova aventura iniciada! Digite suas ações para começar.")
     
     def update_chat_display(self) -> None:
         """Atualiza a exibição do chat"""
@@ -322,9 +385,10 @@ class ChatPanel(Static):
         # Mostrar todas as mensagens (não apenas as últimas 20)
         display_text = ""
         for msg in self.chat_history:
-            display_text += f"[bold]{msg['sender']}:[/bold] {msg['message']}\n"
+            display_text += f"{msg['sender']}: {msg['message']}\n"
         
-        chat_display.update(display_text)
+        # Update TextArea content
+        chat_display.load_text(display_text)
         
         # Scroll para o final automaticamente
         self.scroll_to_bottom()
@@ -347,6 +411,25 @@ class ChatPanel(Static):
     def on_input_submitted(self, event: Input.Submitted) -> None:
         """Manipula envio de mensagem"""
         self.send_message()
+    
+    def on_key(self, event: events.Key) -> None:
+        """Manipula eventos de teclado"""
+        # Handle Ctrl+C for copying selected text from chat display
+        if event.key == "ctrl+c":
+            chat_display = self.query_one("#chat-display")
+            if hasattr(chat_display, 'selected_text') and chat_display.selected_text:
+                # Copy selected text to clipboard
+                import pyperclip
+                try:
+                    pyperclip.copy(chat_display.selected_text)
+                    self.add_message("Sistema", "📋 Texto copiado para a área de transferência!")
+                except ImportError:
+                    # Fallback if pyperclip is not available
+                    self.add_message("Sistema", "⚠️ Instale 'pyperclip' para copiar texto: pip install pyperclip")
+                except Exception as e:
+                    self.add_message("Sistema", f"❌ Erro ao copiar: {e}")
+            else:
+                self.add_message("Sistema", "💡 Selecione o texto primeiro, depois use Ctrl+C para copiar")
     
     def send_message(self) -> None:
         """Envia a mensagem do jogador"""
@@ -750,9 +833,12 @@ Exemplos Completos:
         self.add_message("Sistema", help_text)
     
     def process_player_action(self, action: str) -> None:
-        """Processa uma ação do jogador usando Ollama/Llama2 com streaming"""
+        """Processa uma ação do jogador usando Ollama/Llama2 com streaming e continuidade de história"""
         # Atualizar estado da sessão
         self._update_session_state(action)
+        
+        # Obter session_id atual da aplicação
+        session_id = getattr(self.app, 'current_session_id', None)
         
         # Tentar usar o Ollama para gerar resposta narrativa
         try:
@@ -763,8 +849,11 @@ Exemplos Completos:
                 content_manager = app.get_content_manager()
             
             if content_manager:
-                # Verificar se é versão otimizada com streaming
-                if isinstance(content_manager, OptimizedRPGIAContentManager):
+                # Verificar se é versão enhanced com continuidade de história
+                if hasattr(content_manager, 'create_narrative_streaming'):
+                    # Usar streaming com continuidade de história
+                    self._start_enhanced_streaming_narrative(content_manager, action, session_id)
+                elif isinstance(content_manager, OptimizedRPGIAContentManager):
                     # Usar streaming para narrativa (feedback imediato)
                     self._start_streaming_narrative(content_manager, action)
                 else:
@@ -860,6 +949,50 @@ Exemplos Completos:
                 
         except Exception as e:
             logger.error(f"Erro ao gerar narrativa com streaming: {e}")
+            self.call_after_refresh(self._update_last_message, "Narrativa (Llama2)", f"Você {action} e observa o resultado.")
+    
+    def _start_enhanced_streaming_narrative(self, content_manager, action: str, session_id: str = None) -> None:
+        """Inicia streaming de narrativa com continuidade de história"""
+        # Add initial message
+        self.add_message("Narrativa (Llama2)", "")
+        
+        # Start streaming in background thread
+        import threading
+        thread = threading.Thread(
+            target=self._run_enhanced_streaming_narrative_thread,
+            args=(content_manager, action, session_id),
+            daemon=True
+        )
+        thread.start()
+    
+    def _run_enhanced_streaming_narrative_thread(self, content_manager, action: str, session_id: str = None) -> None:
+        """Executa streaming de narrativa com continuidade de história em thread separada"""
+        try:
+            # Get streaming response with story continuity
+            full_response = ""
+            first_chunk = True
+            
+            for chunk in content_manager.create_narrative_streaming(action, session_id):
+                if first_chunk:
+                    # Replace empty message with first chunk
+                    self.call_after_refresh(self._update_last_message, "Narrativa (Llama2)", chunk)
+                    first_chunk = False
+                else:
+                    # Append to the last message
+                    self.call_after_refresh(self._append_to_last_message, chunk)
+                
+                full_response += chunk
+                
+                # Small delay to allow UI to update
+                import time
+                time.sleep(0.05)  # Faster updates for better streaming
+            
+            # If no response was generated, show fallback
+            if not full_response.strip():
+                self.call_after_refresh(self._update_last_message, "Narrativa (Llama2)", f"Você {action} e observa o resultado.")
+                
+        except Exception as e:
+            logger.error(f"Erro ao gerar narrativa com streaming enhanced: {e}")
             self.call_after_refresh(self._update_last_message, "Narrativa (Llama2)", f"Você {action} e observa o resultado.")
     
     def _update_last_message(self, sender: str, new_content: str) -> None:

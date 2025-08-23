@@ -56,11 +56,20 @@ Screen {
 #main-content, #combat-content, #inventory-content {
     height: 1fr;
     margin: 1;
+    min-height: 20;
 }
 
 /* Colunas */
-#left-column, #right-column {
+#left-column {
     height: 100%;
+    width: 1fr;
+    min-width: 30;
+}
+
+#right-column {
+    height: 100%;
+    width: 2fr;
+    min-width: 40;
 }
 
 #combat-left, #combat-right {
@@ -185,6 +194,14 @@ Button:hover {
 #combat-status-label {
     text-style: bold;
     color: #f97316;
+}
+
+/* Adventure info widget */
+#adventure-info-widget {
+    height: 5;
+    margin: 1;
+    border: solid #7c3aed;
+    padding: 1;
 }
 
 /* Layout responsivo simplificado */

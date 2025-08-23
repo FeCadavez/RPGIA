@@ -18,3 +18,4 @@ pytest==7.4.3                   # Framework de testes
 # psycopg2-binary==2.9.7        # Driver PostgreSQL (requer compilador)
 # sqlalchemy==2.0.23            # ORM (requer compilador)
 # pydantic==2.5.0               # Validação (requer Rust)
+
